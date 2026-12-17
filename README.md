@@ -3,6 +3,16 @@ Siemens Sirius D42 ECU reverse engineering, calibration analysis, firmware compa
 
 Исследование калибровок **Chevrolet Lacetti 1.4 (3BHL) и 1.6 MT (3BSN)**. В репозитории — интерактивные отчёты, разметка карт, анализ кода C166, сравнения заводских и тюнинговых калибровок и воспроизводимые стендовые эксперименты.
 
+## Бинарные калибровки
+
+Каждый BIN — **блок 32 КиБ** (32 768 байт), соответствующий диапазону `0x8000–0xFFFF` полного образа. Это не полная прошивка 512 КиБ. [Контрольные суммы SHA-256](binaries/SHA256SUMS).
+
+| Скачать BIN | Содержание |
+|---|---|
+| [3BHL · 1.4 · сток](binaries/3BHL_Lacetti_1.4_STOCK_32K.bin) | Заводская калибровка 1.4 |
+| [3BSN · 1.6 MT · сток](binaries/3BSN_Lacetti_1.6_MT_STOCK_32K.bin) | Заводская калибровка 1.6 MT |
+| [3BSN · C4 · стендовый эксперимент](binaries/3BSN_C4_EDDA_BENCH_ONLY_32K.bin) | База Paulus V2 E2 noEGR, экспериментальная EDDA. Не испытан на ЭБУ или двигателе. [Методика](experiments/C/README.txt) |
+
 ## Открыть атлас
 
 1. [Скачайте ZIP](https://github.com/topsecret08/Sirius-D42-Lab/archive/refs/heads/main.zip) и распакуйте его.
@@ -35,7 +45,7 @@ Python 3.10+, без внешних пакетов. Запуск из корня
 python tools/discover.py 3BSN.bin discovered.csv
 
 # Извлечение 398 таблиц по каталогу — образ 512 КиБ или блок 32 КиБ
-python tools/lab.py decode 3BSN.bin maps.json
+python tools/lab.py decode binaries/3BSN_Lacetti_1.6_MT_STOCK_32K.bin maps.json
 
 # Пересборка интерфейса из шаблона и набора данных атласа C
 python tools/lab.py atlas atlas.html
@@ -43,7 +53,7 @@ python tools/lab.py atlas atlas.html
 
 ### Восстановление экспериментов
 
-Вместо полных BIN в Git хранятся разницы, хеши и отчёты. Для воспроизведения нужны соответствующие исходники. Инструмент проверяет SHA-256 входного блока, исходные байты разницы, контрольное поле и SHA-256 результата. Для B сначала воспроизводится A.
+Для A и B можно использовать опубликованный сток 3BSN. Для воспроизведения C0 и C4 из разниц нужен исходный блок Paulus. Инструмент проверяет SHA-256 входного блока, исходные байты разницы, контрольное поле и SHA-256 результата. Для B сначала воспроизводится A.
 
 | Версия | Вход | Материалы |
 |---|---|---|
@@ -53,8 +63,8 @@ python tools/lab.py atlas atlas.html
 | C4 | Paulus V2 E2 noEGR | [40 узлов с поправкой и 15 переходных](experiments/C/README.txt) |
 
 ```bash
-python tools/lab.py restore A 3BSN.bin A.bin
-python tools/lab.py restore B 3BSN.bin B.bin
+python tools/lab.py restore A binaries/3BSN_Lacetti_1.6_MT_STOCK_32K.bin A.bin
+python tools/lab.py restore B binaries/3BSN_Lacetti_1.6_MT_STOCK_32K.bin B.bin
 python tools/lab.py restore C0 Paulus__Racing_2010_3BSN_V2_E2_noEGR.bin C0.bin
 python tools/lab.py restore C4 Paulus__Racing_2010_3BSN_V2_E2_noEGR.bin C4.bin
 ```

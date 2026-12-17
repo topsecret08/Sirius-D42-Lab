@@ -1,5 +1,8 @@
 *.bin
 *.BIN
+!/binaries/3BHL_Lacetti_1.4_STOCK_32K.bin
+!/binaries/3BSN_Lacetti_1.6_MT_STOCK_32K.bin
+!/binaries/3BSN_C4_EDDA_BENCH_ONLY_32K.bin
 *.rom
 *.hex
 *.zip
