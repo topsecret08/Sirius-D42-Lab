@@ -1,0 +1,14 @@
+*.bin
+*.BIN
+*.rom
+*.hex
+*.zip
+*.7z
+*.rar
+*.key
+*.pem
+.env*
+__pycache__/
+.venv/
+build/
+private/

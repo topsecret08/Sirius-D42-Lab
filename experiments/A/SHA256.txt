@@ -1,0 +1,7 @@
+fd4bb8c0e25ea299619bd0c0e008717a765b0231b90f29ccad305ee24cbaaf29  3BSN_STOCK_REFERENCE_32K.bin
+Source: f443c9ce0f38514fa80487447a61d6ded1368a33580240ec38e6895062607ee8  3BSN_lacetti_1.6_MT.bin [0x8000..0xFFFF]
+Identical to:
+ADACT_20100418__3BSN_stok.bin
+ADACT_D3xD4x__3BSN_stok.bin
+ADACT_Skladchina__3BSN_stok.bin
+Paulus__3BSN_stok.bin

@@ -1,0 +1,4 @@
+c5a0aeaa54b5c5777c337001c14a3e7df06b9215df465384bc246efb057cb30c  3BSN_STOCK_Paulus_E2_noEGR_BENCH_ONLY_32K.bin
+fd4bb8c0e25ea299619bd0c0e008717a765b0231b90f29ccad305ee24cbaaf29  3BSN_STOCK_REFERENCE_32K.bin
+Field 0xFFE2 LE: 0x9a88; model CRC16 reflected 0xA001 init 0 xorout 0xA1C8 range 0x80AA..0xFFE1, matched 15/15.
+Experimental offline comparison only. No engine or ECU validation. No ignition or fuel map changes.
