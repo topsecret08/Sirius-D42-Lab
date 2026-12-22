@@ -9,7 +9,7 @@
 
 **[Открыть интерактивную панель](https://topsecret08.github.io/Sirius-D42-Lab/)** · [CSV с данными](experiments/C/EDDA_C.csv) · [методика](docs/analysis.md)
 
-Панель показывает 240 точек EDDA, позволяет выбирать сравнение C4/C0, C0/Paulus, C4/Paulus и C4/ADACT, нажимать на ячейки и смотреть RAW-значения и адреса BIN. При первом подключении GitHub Pages публикация появится после успешного запуска workflow **Deploy interactive dashboard**.
+Панель показывает 240 точек EDDA, позволяет выбирать сравнение C4/C0, C0/Paulus, C4/Paulus и C4/ADACT, нажимать на ячейки и смотреть RAW-значения и адреса BIN. Для первой публикации один раз включите GitHub Pages в настройках репозитория (инструкция: [docs/deployment.md](docs/deployment.md)), затем запустите workflow **Deploy interactive dashboard**.
 
 ![Тепловая карта EDDA: C4 относительно C0](assets/edda-preview.svg)
 
@@ -32,6 +32,7 @@
 | [Совместимость](docs/compatibility.md) | Матрица применимости образов, A2L и экспериментов |
 | [Словарь параметров](docs/parameters.md) | Назначения, RAW-единицы и уровни уверенности |
 | [Журнал экспериментов](docs/experiment-log.md) | История A/B/C0/C4 и обязательные поля будущих экспериментов |
+| [Публикация панели](docs/deployment.md) | Однократная настройка GitHub Pages и запуск деплоя |
 | [Методика](docs/analysis.md) | Адресация, разметка, сравнение и ограничения |
 
 ## Ключевые числа
