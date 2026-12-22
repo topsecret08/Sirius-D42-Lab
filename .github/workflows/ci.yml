@@ -29,4 +29,4 @@ jobs:
           python -c 'import re; from pathlib import Path; html=Path("site/index.html").read_text(); match=re.search(r"<script>(.*?)</script>", html, re.S); assert match, "No inline script"; Path("/tmp/dashboard.js").write_text(match.group(1))'
           node --check /tmp/dashboard.js
       - name: Validate README SVG preview
-        run: python -c 'import xml.etree.ElementTree as ET; ET.parse("assets/edda-preview.svg)'
+        run: python -c 'import xml.etree.ElementTree as ET; ET.parse("assets/edda-preview.svg")'
