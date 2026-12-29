@@ -33,13 +33,15 @@
 | [A2L](a2l/) | Исследовательские ASAP2-описания 3BHL и 3BSN |
 | [Данные 3BHL](data/3BHL/) · [3BSN](data/3BSN/) | Индексы, оси, RAW-значения и отчёты |
 | [Эксперименты A/B/C](experiments/) | CSV различий, стендовые методики и атласы |
-| [Инструменты](tools/) | Поиск таблиц C166, декодирование, восстановление, генерация атласа и страницы сравнения |
+| [Инструменты](tools/) | Поиск таблиц C166, обход кода C166, сопоставление карт, декодирование, восстановление, атлас и страница сравнения |
 | [Совместимость](docs/compatibility.md) | Матрица применимости образов, A2L и экспериментов |
 | [Словарь параметров](docs/parameters.md) | Назначения, RAW-единицы и уровни уверенности |
 | [Журнал экспериментов](docs/experiment-log.md) | История A/B/C0/C4 и обязательные поля будущих экспериментов |
 | [Публикация панели](docs/deployment.md) | Однократная настройка GitHub Pages и запуск деплоя |
 | [Методика](docs/analysis.md) | Адресация, разметка, сравнение и ограничения |
 | [Перекрёстный анализ](docs/cross-analysis.md) | Какие таблицы совпадают между прошивками, и где оси не согласованы с донором |
+| [Дизассемблирование](docs/disassembly.md) | Карта памяти DPP, векторы и ловушки, подпрограммы, выбор карт УОЗ и цепочка выхода |
+| [Эмуляция](docs/emulation.md) | Что выполняется в openc166-sim, что не выполняется, и почему |
 
 ## Ключевые числа
 
@@ -71,6 +73,8 @@ python tools/lab.py atlas atlas.html
 python tools/lab.py compare compare.html
 python tools/lab.py restore A binaries/3BSN_Lacetti_1.6_MT_STOCK_32K.bin A.bin
 python tools/lab.py restore B binaries/3BSN_Lacetti_1.6_MT_STOCK_32K.bin B.bin
+python tools/donor_match.py --target 3bhl:main --reference 3bhl:stock --csv donors.csv
+python tools/c166_reach.py listing.txt <образ 512 КиБ> --report reach.txt   # листинг: openc166-sim disasm --base 0x00000
 ```
 
 Для C0/C4 нужен точный исходный блок Paulus V2 E2 noEGR с SHA-256, указанным в tools/lab.py и experiments/C/README.txt; этого файла в репозитории нет. Набор `comparisons/variants.json` уже содержит производные RAW-таблицы; пересобрать его из локальных 32 КиБ блоков можно командой `python tools/build_variants.py --bhl-dir <папка 3BHL> --bsn-dir <папка 3BSN>`. Полные сторонние образы в репозиторий не публикуются.

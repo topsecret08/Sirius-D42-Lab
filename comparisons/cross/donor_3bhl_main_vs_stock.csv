@@ -1,0 +1,99 @@
+﻿map;nx;ny;bits;data_changed;axes_changed;nontrivial;donors;donor_groups;axes_match_donor
+0x9D4A;6;1;8;True;False;False;;;
+0x9D90;6;1;8;True;False;False;;;
+0x9D96;6;1;8;True;False;False;;;
+0x9D9C;6;1;8;True;False;False;;;
+0x9DA2;6;1;8;True;False;False;;;
+0x9DAC;6;4;8;True;False;False;;;
+0x9DC4;4;1;8;True;False;False;;;
+0x9DF2;8;1;8;True;False;False;;;
+0x9DFE;6;1;8;True;False;False;;;
+0x9E04;4;1;8;True;False;False;;;
+0x9E08;4;4;8;True;False;False;;;
+0xA09B;8;1;8;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;True
+0xA0A3;12;12;8;True;False;True;3bhl:adact8e3 | 3bhl:adact8e2p | 3bhl:adact8e2s | 3bhl:adact9e2 | 3bhl:adact9p1 | 3bhl:adact9p2;3BHL;True
+0xA133;8;1;8;True;False;False;;;
+0xA434;8;8;8;True;False;True;3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xA474;8;8;8;True;False;True;3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xA4B4;8;8;8;True;False;True;3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xA4F4;8;8;8;True;False;True;3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xA534;8;8;8;True;False;True;3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xA574;4;1;8;True;False;False;;;
+0xA600;12;20;8;False;True;True;;;
+0xA6F0;12;20;8;False;True;True;;;
+0xA7E4;6;20;8;True;True;False;;;
+0xA85C;6;20;8;True;True;False;;;
+0xA8D4;6;20;8;True;True;True;3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xA9B0;4;4;8;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xA9C0;4;4;8;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xA9D0;4;4;8;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xAA44;12;3;8;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xAB68;8;1;8;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xAB70;8;8;8;True;False;False;;;
+0xABB0;8;8;8;True;False;True;3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xABF0;8;8;8;True;False;True;3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xAC30;8;8;8;True;False;False;;;
+0xAD58;6;6;8;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xAD7C;6;6;8;True;False;True;3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xADA0;12;20;8;True;True;True;3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:c0 | 3bsn:c4;3BSN;True
+0xAE90;12;20;8;True;True;True;3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:c0 | 3bsn:c4;3BSN;True
+0xAF80;12;20;8;True;True;True;3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:c0 | 3bsn:c4;3BSN;True
+0xB070;12;20;8;True;True;True;3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:c0 | 3bsn:c4;3BSN;True
+0xB5A6;12;20;8;True;False;True;3bhl:adact8e3 | 3bhl:adact8e2p | 3bhl:adact8e2s | 3bhl:adact9e2 | 3bhl:adact9p1 | 3bhl:adact9p2;3BHL;True
+0xB696;12;20;8;True;False;True;3bhl:adact8e3 | 3bhl:adact8e2p | 3bhl:adact8e2s | 3bhl:adact9e2 | 3bhl:adact9p1 | 3bhl:adact9p2;3BHL;True
+0xC080;8;16;8;True;False;True;3bhl:adact8e3 | 3bhl:adact8e2p | 3bhl:adact8e2s | 3bhl:adact9e2 | 3bhl:adact9p1 | 3bhl:adact9p2;3BHL;True
+0xC1D6;8;1;8;True;False;False;;;
+0xC48F;6;1;8;True;False;False;;;
+0xC495;6;1;8;True;False;False;;;
+0xC49F;8;8;8;True;False;True;3bhl:adact8e3 | 3bhl:adact8e2p | 3bhl:adact8e2s | 3bhl:adact9e2 | 3bhl:adact9p1 | 3bhl:adact9p2;3BHL;True
+0xC7AD;12;4;8;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xC7DD;12;4;8;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xC8F7;6;1;8;True;False;False;;;
+0xC991;12;1;8;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xCCBD;8;8;8;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xCDE6;8;8;8;True;False;True;3bhl:adact8e3 | 3bhl:adact8e2p | 3bhl:adact8e2s | 3bhl:adact9e2 | 3bhl:adact9p1 | 3bhl:adact9p2;3BHL;True
+0xCE26;8;8;8;True;False;True;3bhl:adact8e3 | 3bhl:adact8e2p | 3bhl:adact8e2s | 3bhl:adact9e2 | 3bhl:adact9p1 | 3bhl:adact9p2;3BHL;True
+0xD02E;4;1;16;True;False;False;;;
+0xD12A;12;1;16;True;False;True;3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xD1AE;8;1;16;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;True
+0xD28C;12;1;16;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xD2A4;12;1;16;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xD400;20;1;16;True;True;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;True
+0xD4A4;12;12;16;True;False;True;3bhl:adact8e3 | 3bhl:adact8e2p | 3bhl:adact8e2s | 3bhl:adact9e2 | 3bhl:adact9p1 | 3bhl:adact9p2;3BHL;True
+0xD5D6;4;4;16;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8bad | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xD5F6;4;4;16;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8bad | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xD91E;8;8;16;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xDB4C;8;1;16;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xDB5C;8;12;16;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xDC4C;20;1;16;True;True;True;3bhl:adact8e3 | 3bhl:adact8e2p | 3bhl:adact8e2s | 3bhl:adact9e2 | 3bhl:adact9p1 | 3bhl:adact9p2;3BHL;False
+0xDC74;20;1;16;True;True;True;3bhl:adact8e3 | 3bhl:adact8e2p | 3bhl:adact8e2s | 3bhl:adact9e2 | 3bhl:adact9p1 | 3bhl:adact9p2;3BHL;False
+0xDC9C;20;1;16;True;True;True;3bhl:adact8e3 | 3bhl:adact8e2p | 3bhl:adact8e2s | 3bhl:adact9e2 | 3bhl:adact9p1 | 3bhl:adact9p2;3BHL;False
+0xDCC4;20;1;16;True;True;True;3bhl:adact8e3 | 3bhl:adact8e2p | 3bhl:adact8e2s | 3bhl:adact9e2 | 3bhl:adact9p1 | 3bhl:adact9p2;3BHL;False
+0xDCEC;20;1;16;True;True;True;3bhl:adact8e3 | 3bhl:adact8e2p | 3bhl:adact8e2s | 3bhl:adact9e2 | 3bhl:adact9p1 | 3bhl:adact9p2;3BHL;False
+0xDD14;20;1;16;True;True;False;;;
+0xDD3C;20;1;16;True;True;True;3bhl:adact8e3 | 3bhl:adact8e2p | 3bhl:adact8e2s | 3bhl:adact9e2 | 3bhl:adact9p1 | 3bhl:adact9p2;3BHL;False
+0xDD64;20;1;16;True;True;False;;;
+0xDDEC;33;1;16;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;True
+0xDE72;12;1;16;False;True;True;;;
+0xDE8A;12;1;16;False;True;True;;;
+0xDEA2;12;1;16;False;True;True;;;
+0xDEBA;12;1;16;False;True;True;;;
+0xDFB2;12;1;16;True;False;True;3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xE050;12;12;16;True;False;True;3bhl:adact8e3 | 3bhl:adact8e2p | 3bhl:adact8e2s | 3bhl:adact9e2 | 3bhl:adact9p1 | 3bhl:adact9p2;3BHL;True
+0xE170;12;12;16;True;False;True;3bhl:adact8e3 | 3bhl:adact8e2p | 3bhl:adact8e2s | 3bhl:adact9e2 | 3bhl:adact9p1 | 3bhl:adact9p2;3BHL;True
+0xE912;8;8;16;True;False;True;3bhl:adact8e3 | 3bhl:adact8e2p | 3bhl:adact8e2s | 3bhl:adact9e2 | 3bhl:adact9p1 | 3bhl:adact9p2;3BHL;True
+0xE9F2;8;8;16;True;False;True;3bhl:adact8e3 | 3bhl:adact8e2p | 3bhl:adact8e2s | 3bhl:adact9e2 | 3bhl:adact9p1 | 3bhl:adact9p2;3BHL;True
+0xEA72;12;16;16;True;False;True;3bhl:adact8e3 | 3bhl:adact8e2p | 3bhl:adact8e2s | 3bhl:adact9e2 | 3bhl:adact9p1 | 3bhl:adact9p2;3BHL;True
+0xEBF2;12;16;16;True;False;True;3bhl:adact8e3 | 3bhl:adact8e2p | 3bhl:adact8e2s | 3bhl:adact9e2 | 3bhl:adact9p1 | 3bhl:adact9p2;3BHL;True
+0xEDCA;8;1;16;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;True
+0xEDDA;12;20;16;True;True;True;;;
+0xEFBA;12;3;16;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xF002;12;3;16;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xF612;12;20;16;True;True;True;3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:c0 | 3bsn:c4;3BSN;True
+0xF7F2;8;1;16;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;True
+0xF892;12;4;16;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xF986;8;8;8;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xF9C6;8;8;8;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xFA06;8;8;8;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xFA46;8;8;8;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
+0xFA86;8;8;8;True;False;True;3bsn:stock | 3bsn:paulusv2 | 3bsn:pauluse2 | 3bsn:pauluse2n | 3bsn:adact8e3 | 3bsn:adact8e2p | 3bsn:adact8bad | 3bsn:adact8e2s | 3bsn:adact9e3 | 3bsn:adact9e2 | 3bsn:adact9e398 | 3bsn:a | 3bsn:b | 3bsn:c0 | 3bsn:c4;3BSN;False
