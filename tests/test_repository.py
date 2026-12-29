@@ -75,6 +75,12 @@ class RepositoryRegressionTests(unittest.TestCase):
                             for item in family["variants"]))
         self.assertEqual(len(bhl["variants"]) - 1, len(bhl["overrides"]))
         self.assertEqual(len(bsn["variants"]) - 1, len(bsn["overrides"]))
+        cross = data["cross_distance"]
+        self.assertEqual((len(cross), len(cross[0])), (11, 15))
+        stock_bhl = (ROOT / "binaries/3BHL_Lacetti_1.4_STOCK_32K.bin").read_bytes()
+        stock_bsn = (ROOT / "binaries/3BSN_Lacetti_1.6_MT_STOCK_32K.bin").read_bytes()
+        self.assertEqual(cross[0][0], sum(a != b for a, b in zip(stock_bhl, stock_bsn)))
+        self.assertEqual(data["defaults"], ["3bhl:stock", "3bhl:main"])
         hashes = {item["id"]: item["sha256"] for item in bsn["variants"]}
         self.assertEqual(hashes["c0"], "427e30c781889c52cf1bd6f2f91a131f00b42ec25ef902768c434e4a3415188b")
         self.assertEqual(hashes["c4"], "f9bceaafa06b91b7e3d8932e24ac006522767c771d77142cf5e7abc3fb063d7d")
@@ -110,19 +116,21 @@ class RepositoryRegressionTests(unittest.TestCase):
             self.assertEqual(flat_c4[index], int(row["C4 RAW"]))
 
     @staticmethod
-    def pair_stats(data, family_id, a, b):
-        family = data["families"][family_id]
-        ia = next(i for i, v in enumerate(family["variants"]) if v["id"] == a)
-        ib = next(i for i, v in enumerate(family["variants"]) if v["id"] == b)
+    def pair_stats(data, a, b):
+        family_a, id_a = a.split(":", 1)
+        family_b, id_b = b.split(":", 1)
+        fa, fb = data["families"][family_a], data["families"][family_b]
+        ia = next(i for i, v in enumerate(fa["variants"]) if v["id"] == id_a)
+        ib = next(i for i, v in enumerate(fb["variants"]) if v["id"] == id_b)
         by_key, affected = {}, []
         data_maps = axis_maps = axis_only = 0
         for key, info in data["catalog"].items():
-            def raw_for(vid):
+            def raw_for(family, vid):
                 entry = family["overrides"].get(vid, {}).get(key) or family["base"][key]
                 return entry[0], entry[1] or [0], entry[2]
 
-            ax, ay, ar = raw_for(a)
-            bx, by, br = raw_for(b)
+            ax, ay, ar = raw_for(fa, id_a)
+            bx, by, br = raw_for(fb, id_b)
             diffs = [y - x for row_a, row_b in zip(ar, br)
                      for x, y in zip(row_a, row_b) if x != y]
             ax_changed, ay_changed = ax != bx, ay != by
@@ -139,32 +147,42 @@ class RepositoryRegressionTests(unittest.TestCase):
                 }
                 affected.append(item)
                 by_key[key] = item
+        if family_a == family_b:
+            byte_diff = fa["variants"][ia]["distance"][ib]
+        elif family_a == "3bhl":
+            byte_diff = data["cross_distance"][ia][ib]
+        else:
+            byte_diff = data["cross_distance"][ib][ia]
         return {
-            "bytes": family["variants"][ia]["distance"][ib], "data_maps": data_maps,
+            "bytes": byte_diff, "data_maps": data_maps,
             "axis_maps": axis_maps, "axis_only": axis_only, "affected": affected, "by_key": by_key,
         }
 
     def test_compare_pair_statistics(self):
         data = lab.compare_data()
-        stock_main = self.pair_stats(data, "3bhl", "stock", "main")
+        stock_main = self.pair_stats(data, "3bhl:stock", "3bhl:main")
         self.assertEqual((stock_main["bytes"], stock_main["data_maps"], stock_main["axis_maps"],
                           stock_main["axis_only"], len(stock_main["affected"])),
                          (6580, 92, 24, 6, 98))
         edda = stock_main["by_key"]["0xEDDA"]
         self.assertEqual((edda["changed"], edda["total"], edda["mind"], edda["maxd"]),
                          (236, 240, -3278, 7209))
-        bsn_stock = self.pair_stats(data, "3bsn", "stock", "pauluse2n")
+        bsn_stock = self.pair_stats(data, "3bsn:stock", "3bsn:pauluse2n")
         self.assertEqual((bsn_stock["bytes"], bsn_stock["data_maps"], len(bsn_stock["affected"])),
                          (2069, 18, 18))
-        bsn_a = self.pair_stats(data, "3bsn", "stock", "a")
+        bsn_a = self.pair_stats(data, "3bsn:stock", "3bsn:a")
         self.assertEqual((bsn_a["bytes"], bsn_a["data_maps"], bsn_a["affected"]), (35, 0, []))
-        c0_c4 = self.pair_stats(data, "3bsn", "c0", "c4")
+        c0_c4 = self.pair_stats(data, "3bsn:c0", "3bsn:c4")
         self.assertEqual((c0_c4["bytes"], c0_c4["data_maps"], len(c0_c4["affected"])), (112, 1, 1))
         self.assertEqual(c0_c4["by_key"]["0xEDDA"]["changed"], 55)
+        cross = self.pair_stats(data, "3bhl:stock", "3bsn:stock")
+        self.assertEqual(cross["bytes"], 12158)
+        self.assertGreater(len(cross["affected"]), 0)
+        self.assertEqual(cross, self.pair_stats(data, "3bhl:stock", "3bsn:stock"))
 
     def test_3bhl_comparison_bytes_and_maps_csv(self):
         data = lab.compare_data()
-        stats = self.pair_stats(data, "3bhl", "stock", "main")
+        stats = self.pair_stats(data, "3bhl:stock", "3bhl:main")
         stock = (ROOT / "binaries/3BHL_Lacetti_1.4_STOCK_32K.bin").read_bytes()
         tune = (ROOT / "binaries/3BHL_main_noEGR_E2_32K.bin").read_bytes()
         with (ROOT / "comparisons/3BHL/noEGR_E2_bytes.csv").open(
@@ -201,10 +219,11 @@ class RepositoryRegressionTests(unittest.TestCase):
         self.assertTrue(html.startswith(b"<!doctype html>"))
         self.assertNotIn(b"__DATA__", html)
         self.assertEqual(html, (ROOT / "site/compare.html").read_bytes())
+        self.assertNotIn(b"familyTabs", html)
         index = (ROOT / "site/index.html").read_text(encoding="utf-8")
         self.assertIn("compare.html", index)
         redirect = (ROOT / "site/3bhl.html").read_text(encoding="utf-8")
-        self.assertIn("compare.html?family=3bhl&a=stock&b=main", redirect)
+        self.assertIn("compare.html?a=3bhl:stock&b=3bhl:main", redirect)
 
     def test_edda_csv_has_240_points_and_expected_distribution(self):
         with (ROOT / "experiments/C/EDDA_C.csv").open(encoding="utf-8-sig", newline="") as stream:

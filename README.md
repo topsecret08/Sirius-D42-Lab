@@ -7,7 +7,7 @@
 
 ## Интерактивные панели
 
-- **[Все прошивки · интерактивное сравнение](https://topsecret08.github.io/Sirius-D42-Lab/compare.html)** — выбор семейства (3BHL 1.4 / 3BSN 1.6 MT) и пары блоков A/B: 11 блоков 3BHL, включая `3BHL main noEGR E2` с автомобиля, и 15 блоков 3BSN, включая стендовые A/B/C0/C4. Все 398 карт, Δ RAW/%, обе сетки, интерполяция при разных осях, список затронутых карт, паспорта SHA-256/CRC и экспорт CSV.
+- **[Все прошивки · интерактивное сравнение](https://topsecret08.github.io/Sirius-D42-Lab/compare.html)** — выбор любых двух блоков A/B из 26: 11 блоков 3BHL 1.4 (включая `3BHL main noEGR E2` с автомобиля) и 15 блоков 3BSN 1.6 MT (включая стендовые A/B/C0/C4); можно сравнивать 3BHL с 3BSN. Все 398 карт, Δ RAW/%, обе сетки, интерполяция при разных осях, список затронутых карт, паспорта SHA-256/CRC и экспорт CSV.
 - **[3BSN · EDDA explorer](https://topsecret08.github.io/Sirius-D42-Lab/)** — 240 точек EDDA, сравнения C4/C0, C0/Paulus, C4/Paulus и C4/ADACT, RAW-значения и адреса BIN.
 - **[3BHL · сток и прошивка с авто](https://topsecret08.github.io/Sirius-D42-Lab/3bhl.html)** — пресет страницы сравнения: `3BHL main noEGR E2` против стока 3BHL.
 

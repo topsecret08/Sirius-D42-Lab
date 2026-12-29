@@ -12,7 +12,7 @@
 После успешного выполнения доступны страницы:
 
 - https://topsecret08.github.io/Sirius-D42-Lab/ — EDDA explorer 3BSN;
-- https://topsecret08.github.io/Sirius-D42-Lab/compare.html — сравнение всех прошивок с выбором A/B;
+- https://topsecret08.github.io/Sirius-D42-Lab/compare.html — сравнение любых двух прошивок A/B, включая 3BHL против 3BSN;
 - https://topsecret08.github.io/Sirius-D42-Lab/3bhl.html — редирект на пресет `3BHL`: сток → `main noEGR E2`.
 
 ## Почему нужна ручная настройка

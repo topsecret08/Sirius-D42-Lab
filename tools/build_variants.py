@@ -140,7 +140,7 @@ def main():
     bhl_specs = [
         {"id": "stock", "name": "Сток", "group": "Штатная",
          "source": "3BHL_Lacetti_1.4_STOCK_32K.bin", "data": stock_bhl},
-        {"id": "main", "name": "3BHL main noEGR E2 (с авто)", "group": "Наша прошивка",
+        {"id": "main", "name": "main noEGR E2 (с авто)", "group": "Наша прошивка",
          "source": "3BHL_main_noEGR_E2_32K.bin · 9004N230 / D1090010", "data": main_bhl},
     ]
     for sid, name, group, filename, expected in BHL_EXTRA:
@@ -181,35 +181,36 @@ def main():
          "source": "3BSN_C4_EDDA_BENCH_ONLY_32K.bin · C0 + EDDA +4%", "data": c4_bsn},
     ]
 
+    cross_distance = [
+        [sum(x != y for x, y in zip(a["data"], b["data"])) for b in bsn_specs]
+        for a in bhl_specs
+    ]
     data = {
-        "version": 1,
+        "version": 2,
         "catalog": catalog,
         "families": {
             "3bhl": {
                 "label": "3BHL · Lacetti 1.4",
+                "short": "3BHL",
                 "car": "Lacetti 1.4 · 3BHL · 9004N230",
-                "note": "11 блоков: сток, 9 вариантов ADACT/Paulus и 3BHL main noEGR E2 с автомобиля.",
-                "defaults": ["stock", "main"],
-                "pairs": [
-                    {"label": "Сток → main noEGR E2", "a": "stock", "b": "main"},
-                    {"label": "Paulus noEGR → main", "a": "pauluse2n", "b": "main"},
-                    {"label": "ADACT 9 E2 → main", "a": "adact9e2", "b": "main"},
-                ],
                 **build_family(bhl_specs, catalog),
             },
             "3bsn": {
                 "label": "3BSN · Lacetti 1.6 MT",
+                "short": "3BSN",
                 "car": "Lacetti 1.6 MT · 3BSN · 9004J233",
-                "note": "15 блоков: сток, 10 вариантов ADACT/Paulus и 4 стендовых эксперимента A/B/C0/C4.",
-                "defaults": ["stock", "pauluse2n"],
-                "pairs": [
-                    {"label": "Сток → Paulus noEGR", "a": "stock", "b": "pauluse2n"},
-                    {"label": "C0 → C4 (+4% EDDA)", "a": "c0", "b": "c4"},
-                    {"label": "Paulus noEGR → C4", "a": "pauluse2n", "b": "c4"},
-                ],
                 **build_family(bsn_specs, catalog),
             },
         },
+        "cross_distance": cross_distance,
+        "defaults": ["3bhl:stock", "3bhl:main"],
+        "pairs": [
+            {"label": "Сток 3BHL → main noEGR E2", "a": "3bhl:stock", "b": "3bhl:main"},
+            {"label": "Paulus noEGR 3BHL → main", "a": "3bhl:pauluse2n", "b": "3bhl:main"},
+            {"label": "Сток 3BHL → Сток 3BSN", "a": "3bhl:stock", "b": "3bsn:stock"},
+            {"label": "main noEGR E2 → C4 3BSN", "a": "3bhl:main", "b": "3bsn:c4"},
+            {"label": "C0 3BSN → C4 (+4% EDDA)", "a": "3bsn:c0", "b": "3bsn:c4"},
+        ],
     }
     for family in data["families"].values():
         if not all(variant["crc_ok"] for variant in family["variants"]):
