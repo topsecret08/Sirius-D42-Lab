@@ -57,6 +57,19 @@ class RepositoryRegressionTests(unittest.TestCase):
         self.assertEqual(count, 353)
         self.assertEqual(lab.check_field(data), data[0x7FE2:0x7FE4])
 
+    def test_3bhl_main_edda_and_axes_follow_3bsn_stock(self):
+        main = lab.decode(lab.block(ROOT / "binaries/3BHL_main_noEGR_E2_32K.bin"))
+        stock_bhl = lab.decode(lab.block(ROOT / "binaries/3BHL_Lacetti_1.4_STOCK_32K.bin"))
+        stock_bsn = lab.decode(lab.block(self.stock))
+        edda = [v for row in main["0xEDDA"]["raw"] for v in row]
+        ref = [v for row in stock_bsn["0xEDDA"]["raw"] for v in row]
+        differing = [a - b for a, b in zip(edda, ref) if a != b]
+        self.assertEqual(len(edda) - len(differing), 222)
+        self.assertEqual(differing, [-1] * 18)
+        self.assertEqual(main["0xEDDA"]["y"], stock_bsn["0xEDDA"]["y"])
+        self.assertEqual(main["0xEDDA"]["x"], stock_bsn["0xEDDA"]["x"])
+        self.assertNotEqual(main["0xEDDA"]["y"], stock_bhl["0xEDDA"]["y"])
+
     def test_3bhl_tune_hash_crc_and_checksum_bytes(self):
         data = (ROOT / "binaries/3BHL_main_noEGR_E2_32K.bin").read_bytes()
         self.assertEqual(len(data), 0x8000)
