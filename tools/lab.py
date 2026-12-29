@@ -15,6 +15,8 @@ TARGET = {
     "C0": "427e30c781889c52cf1bd6f2f91a131f00b42ec25ef902768c434e4a3415188b",
     "C4": "f9bceaafa06b91b7e3d8932e24ac006522767c771d77142cf5e7abc3fb063d7d",
 }
+STOCK_3BHL = "16c91093015d7136e614172b6b8db49edbd6d0cf094ab80ab4e63051a7e92916"
+MAIN_3BHL = "4ba8036e84ef88561f66598cbecb963a607c51cfdceff7b2832ee634b7734414"
 
 
 def sha(data):
@@ -105,6 +107,70 @@ def decode(data):
     return result
 
 
+def bhl_data():
+    """Compare the published 3BHL stock block with 3BHL main noEGR E2."""
+    stock_path = ROOT / "binaries/3BHL_Lacetti_1.4_STOCK_32K.bin"
+    tune_path = ROOT / "binaries/3BHL_main_noEGR_E2_32K.bin"
+    stock, tune = stock_path.read_bytes(), tune_path.read_bytes()
+    if (len(stock) != 0x8000 or len(tune) != 0x8000
+            or sha(stock) != STOCK_3BHL or sha(tune) != MAIN_3BHL):
+        raise ValueError("Unexpected 3BHL binaries")
+    if check_field(tune) != tune[0x7FE2:0x7FE4]:
+        raise ValueError("Invalid CRC in 3BHL main noEGR E2 block")
+    base, variant = decode(stock), decode(tune)
+    catalog = {row[0]: row for row in rows(ROOT / "comparisons/stock/maps.csv")}
+    maps, data_keys, axis_keys, unchanged_keys = {}, [], [], []
+    axis_changed = 0
+    for key, row in catalog.items():
+        a, b = base[key], variant[key]
+        nx, ny = int(row[3]), int(row[4])
+        diffs = [bv - av for ra, rb in zip(a["raw"], b["raw"])
+                 for av, bv in zip(ra, rb) if av != bv]
+        axchg, aychg = a["x"] != b["x"], a["y"] != b["y"]
+        data_changed = bool(diffs)
+        axis_changed += axchg or aychg
+        if data_changed:
+            data_keys.append(key)
+        elif axchg or aychg:
+            axis_keys.append(key)
+        else:
+            unchanged_keys.append(key)
+        maps[key] = {
+            "bits": a["bits"], "bytes": a["bits"] // 8, "nx": nx, "ny": ny,
+            "ax": row[5], "ay": row[6],
+            "changed": len(diffs), "total": nx * ny,
+            "data_changed": data_changed, "axchg": axchg, "aychg": aychg,
+            "mind": min(diffs) if diffs else 0,
+            "maxd": max(diffs) if diffs else 0,
+            "maxabs": max((abs(d) for d in diffs), default=0),
+            "a": {"x": a["x"], "y": a["y"] or [0], "raw": a["raw"]},
+            "b": {"x": b["x"], "y": b["y"] or [0], "raw": b["raw"]},
+        }
+    affected_set = set(data_keys) | set(axis_keys)
+    bytes_diff = sum(x != y for x, y in zip(stock, tune))
+    return {
+        "maps": maps,
+        "order": {"data": data_keys, "axis": axis_keys, "unchanged": unchanged_keys},
+        "affected": [key for key in catalog if key in affected_set],
+        "meta": {
+            "bytes_diff": bytes_diff,
+            "bytes_pct": round(bytes_diff * 100 / 0x8000, 2),
+            "changed_maps": len(data_keys),
+            "axis_maps": axis_changed,
+            "axis_only_maps": len(axis_keys),
+            "crc_field": f"0x{tune[0x7FE2:0x7FE4].hex().upper()}",
+            "stock_sha256": STOCK_3BHL,
+            "tune_sha256": MAIN_3BHL,
+        },
+    }
+
+
+def bhl_compare():
+    template = (ROOT / "tools/3bhl_compare.template.html").read_text(encoding="utf-8")
+    payload = json.dumps(bhl_data(), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return template.replace("__DATA__", payload).encode("utf-8")
+
+
 def atlas():
     source = (EXPERIMENTS / "C/3BSN_Atlas_C.html").read_text(encoding="utf-8")
     raw = source.split("const {db,names,inventory,dist}=", 1)[1].split(";\n", 1)[0]
@@ -117,6 +183,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("atlas").add_argument("output", type=Path)
+    sub.add_parser("bhl").add_argument("output", type=Path)
     for command in ("restore", "decode"):
         cmd = sub.add_parser(command)
         if command == "restore":
@@ -127,6 +194,8 @@ def main():
     try:
         if args.command == "atlas":
             output = atlas()
+        elif args.command == "bhl":
+            output = bhl_compare()
         elif args.command == "decode":
             output = json.dumps(decode(block(args.input)), indent=2).encode()
         else:

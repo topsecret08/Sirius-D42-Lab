@@ -57,6 +57,64 @@ class RepositoryRegressionTests(unittest.TestCase):
         self.assertEqual(count, 353)
         self.assertEqual(lab.check_field(data), data[0x7FE2:0x7FE4])
 
+    def test_3bhl_tune_hash_crc_and_checksum_bytes(self):
+        data = (ROOT / "binaries/3BHL_main_noEGR_E2_32K.bin").read_bytes()
+        self.assertEqual(len(data), 0x8000)
+        self.assertEqual(hashlib.sha256(data).hexdigest(),
+                         "4ba8036e84ef88561f66598cbecb963a607c51cfdceff7b2832ee634b7734414")
+        self.assertEqual(lab.check_field(data), data[0x7FE2:0x7FE4])
+        self.assertEqual(data[0x7FE0:0x7FE2], b"\xdb\x00")
+
+    def test_3bhl_comparison_counts_and_bytes_csv(self):
+        data = lab.bhl_data()
+        self.assertEqual(data["meta"]["bytes_diff"], 6580)
+        self.assertEqual(data["meta"]["changed_maps"], 92)
+        self.assertEqual(data["meta"]["axis_maps"], 24)
+        self.assertEqual(data["meta"]["axis_only_maps"], 6)
+        self.assertEqual(len(data["affected"]), 98)
+        stock = (ROOT / "binaries/3BHL_Lacetti_1.4_STOCK_32K.bin").read_bytes()
+        tune = (ROOT / "binaries/3BHL_main_noEGR_E2_32K.bin").read_bytes()
+        with (ROOT / "comparisons/3BHL/noEGR_E2_bytes.csv").open(
+                encoding="utf-8-sig", newline="") as stream:
+            reader = csv.reader(stream, delimiter=";")
+            next(reader)
+            rows = [row for row in reader if row]
+        expected = [(off, a, b) for off, (a, b) in enumerate(zip(stock, tune)) if a != b]
+        self.assertEqual(len(rows), 6580)
+        self.assertEqual(len(rows), len(expected))
+        for row, (off, a, b) in zip(rows, expected):
+            self.assertEqual(row, [f"0x{off + 0x8000:04X}", f"0x{off:04X}",
+                                    f"{a:02X}", f"{b:02X}"])
+
+    def test_3bhl_maps_csv_matches_comparison_data(self):
+        data = lab.bhl_data()
+        with (ROOT / "comparisons/3BHL/noEGR_E2_vs_stock_maps.csv").open(
+                encoding="utf-8-sig", newline="") as stream:
+            rows = list(csv.DictReader(stream, delimiter=";"))
+        self.assertEqual(len(rows), 98)
+        self.assertEqual([row["BIN"] for row in rows],
+                         sorted(data["affected"], key=lambda k: int(k, 16)))
+        self.assertEqual(sum(row["Данные изменены"] == "True" for row in rows), 92)
+        self.assertEqual(sum(row["Данные изменены"] == "False" for row in rows), 6)
+        for row in rows:
+            item = data["maps"][row["BIN"]]
+            self.assertEqual(int(row["Δ ячеек"]), item["changed"])
+            self.assertEqual(int(row["Всего"]), item["total"])
+            self.assertEqual(int(row["Макс |Δ RAW|"]), item["maxabs"])
+            self.assertEqual(row["Оси X изменены"], str(item["axchg"]))
+            self.assertEqual(row["Оси Y изменены"], str(item["aychg"]))
+        edda = next(row for row in rows if row["BIN"] == "0xEDDA")
+        self.assertEqual((edda["Δ ячеек"], edda["Всего"], edda["Макс |Δ RAW|"]),
+                         ("236", "240", "7209"))
+
+    def test_3bhl_html_matches_generated_output(self):
+        html = lab.bhl_compare()
+        self.assertTrue(html.startswith(b"<!doctype html>"))
+        self.assertNotIn(b"__DATA__", html)
+        self.assertEqual(html, (ROOT / "site/3bhl.html").read_bytes())
+        index = (ROOT / "site/index.html").read_text(encoding="utf-8")
+        self.assertIn("3bhl.html", index)
+
     def test_edda_csv_has_240_points_and_expected_distribution(self):
         with (ROOT / "experiments/C/EDDA_C.csv").open(encoding="utf-8-sig", newline="") as stream:
             rows = list(csv.DictReader(stream, delimiter=";"))

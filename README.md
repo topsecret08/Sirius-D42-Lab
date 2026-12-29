@@ -5,11 +5,14 @@
 [![Validate repository](https://github.com/topsecret08/Sirius-D42-Lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/topsecret08/Sirius-D42-Lab/actions/workflows/ci.yml)
 [![Deploy dashboard](https://github.com/topsecret08/Sirius-D42-Lab/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/topsecret08/Sirius-D42-Lab/actions/workflows/pages.yml)
 
-## Интерактивная карта — EDDA
+## Интерактивные панели
 
-**[Открыть интерактивную панель](https://topsecret08.github.io/Sirius-D42-Lab/)** · [CSV с данными](experiments/C/EDDA_C.csv) · [методика](docs/analysis.md)
+- **[3BSN · EDDA explorer](https://topsecret08.github.io/Sirius-D42-Lab/)** — 240 точек EDDA, сравнения C4/C0, C0/Paulus, C4/Paulus и C4/ADACT, RAW-значения и адреса BIN.
+- **[3BHL · сток и прошивка с авто](https://topsecret08.github.io/Sirius-D42-Lab/3bhl.html)** — сравнение `3BHL main noEGR E2` со стоком 3BHL по всем 398 таблицам: Δ RAW/%, обе сетки, полный список затронутых карт и экспорт CSV.
 
-Панель показывает 240 точек EDDA, позволяет выбирать сравнение C4/C0, C0/Paulus, C4/Paulus и C4/ADACT, нажимать на ячейки и смотреть RAW-значения и адреса BIN. Для первой публикации один раз включите GitHub Pages в настройках репозитория (инструкция: [docs/deployment.md](docs/deployment.md)), затем запустите workflow **Deploy interactive dashboard**.
+[CSV EDDA](experiments/C/EDDA_C.csv) · [CSV изменённых карт 3BHL](comparisons/3BHL/noEGR_E2_vs_stock_maps.csv) · [CSV изменённых байтов 3BHL](comparisons/3BHL/noEGR_E2_bytes.csv) · [методика](docs/analysis.md)
+
+Для первой публикации один раз включите GitHub Pages в настройках репозитория (инструкция: [docs/deployment.md](docs/deployment.md)), затем запустите workflow **Deploy interactive dashboard**.
 
 ![Тепловая карта EDDA: C4 относительно C0](assets/edda-preview.svg)
 
@@ -21,7 +24,7 @@
 
 | Раздел | Содержание |
 |---|---|
-| [Бинарные блоки](binaries/) | 32 KiB блоки 3BHL stock, 3BSN stock и 3BSN C4; [SHA-256](binaries/SHA256SUMS) |
+| [Бинарные блоки](binaries/) | 32 KiB блоки 3BHL stock, 3BHL main noEGR E2, 3BSN stock и 3BSN C4; [SHA-256](binaries/SHA256SUMS) |
 | [Сравнение 3BHL](comparisons/3BHL/) | Сравнения калибровок, CSV и отчёт |
 | [Сравнение 3BSN](comparisons/3BSN/) | Сравнения калибровок, CSV и отчёт |
 | [Сравнение stock](comparisons/stock/) | Общая разметка 398 карт, оси и визуализация |
@@ -61,6 +64,7 @@
 python tools/discover.py 3BSN_full.bin discovered.csv
 python tools/lab.py decode binaries/3BSN_Lacetti_1.6_MT_STOCK_32K.bin maps.json
 python tools/lab.py atlas atlas.html
+python tools/lab.py bhl 3bhl.html
 python tools/lab.py restore A binaries/3BSN_Lacetti_1.6_MT_STOCK_32K.bin A.bin
 python tools/lab.py restore B binaries/3BSN_Lacetti_1.6_MT_STOCK_32K.bin B.bin
 ```
@@ -69,7 +73,7 @@ python tools/lab.py restore B binaries/3BSN_Lacetti_1.6_MT_STOCK_32K.bin B.bin
 
 ## Автоматические проверки
 
-GitHub Actions проверяет синтаксис Python, воспроизводит A/B, проверяет 398 карт и оси, сверяет опубликованный C4 BIN с CSV, проверяет распределение 240 точек EDDA и собирает атлас.
+GitHub Actions проверяет синтаксис Python, воспроизводит A/B, проверяет 398 карт и оси, сверяет опубликованный C4 BIN с CSV, проверяет распределение 240 точек EDDA, собирает атлас и страницу сравнения 3BHL, а также сверяет её с опубликованным `site/3bhl.html`.
 
 Локальный запуск:
 

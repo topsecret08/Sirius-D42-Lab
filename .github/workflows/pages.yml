@@ -30,6 +30,7 @@ jobs:
         run: |
           mkdir -p _site/data
           cp site/index.html _site/index.html
+          cp site/3bhl.html _site/3bhl.html
           cp experiments/C/EDDA_C.csv _site/data/EDDA_C.csv
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
