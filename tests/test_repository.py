@@ -65,13 +65,106 @@ class RepositoryRegressionTests(unittest.TestCase):
         self.assertEqual(lab.check_field(data), data[0x7FE2:0x7FE4])
         self.assertEqual(data[0x7FE0:0x7FE2], b"\xdb\x00")
 
-    def test_3bhl_comparison_counts_and_bytes_csv(self):
-        data = lab.bhl_data()
-        self.assertEqual(data["meta"]["bytes_diff"], 6580)
-        self.assertEqual(data["meta"]["changed_maps"], 92)
-        self.assertEqual(data["meta"]["axis_maps"], 24)
-        self.assertEqual(data["meta"]["axis_only_maps"], 6)
-        self.assertEqual(len(data["affected"]), 98)
+    def test_compare_dataset_matches_published_blocks(self):
+        data = lab.compare_data()
+        self.assertEqual(set(data["families"]), {"3bhl", "3bsn"})
+        self.assertEqual(len(data["catalog"]), 398)
+        bhl, bsn = data["families"]["3bhl"], data["families"]["3bsn"]
+        self.assertEqual((len(bhl["variants"]), len(bsn["variants"])), (11, 15))
+        self.assertTrue(all(item["crc_ok"] for family in (bhl, bsn)
+                            for item in family["variants"]))
+        self.assertEqual(len(bhl["variants"]) - 1, len(bhl["overrides"]))
+        self.assertEqual(len(bsn["variants"]) - 1, len(bsn["overrides"]))
+        hashes = {item["id"]: item["sha256"] for item in bsn["variants"]}
+        self.assertEqual(hashes["c0"], "427e30c781889c52cf1bd6f2f91a131f00b42ec25ef902768c434e4a3415188b")
+        self.assertEqual(hashes["c4"], "f9bceaafa06b91b7e3d8932e24ac006522767c771d77142cf5e7abc3fb063d7d")
+
+        def merged(family, variant_id, key):
+            raw = family["overrides"].get(variant_id, {}).get(key) or family["base"][key]
+            return raw[0], raw[1] or [0], raw[2]
+
+        def check_against_binary(family, variant_id, binary):
+            decoded = lab.decode(binary)
+            for key, item in decoded.items():
+                x, y, raw = merged(family, variant_id, key)
+                self.assertEqual(x, item["x"], (variant_id, key))
+                self.assertEqual(y, item["y"] or [0], (variant_id, key))
+                self.assertEqual(raw, item["raw"], (variant_id, key))
+
+        check_against_binary(bhl, "stock", (ROOT / "binaries/3BHL_Lacetti_1.4_STOCK_32K.bin").read_bytes())
+        check_against_binary(bhl, "main", (ROOT / "binaries/3BHL_main_noEGR_E2_32K.bin").read_bytes())
+        check_against_binary(bsn, "stock", lab.block(self.stock))
+        check_against_binary(bsn, "c4", lab.block(self.c4))
+        check_against_binary(bsn, "a", lab.restore(lab.block(self.stock), "A"))
+        check_against_binary(bsn, "b", lab.restore(lab.block(self.stock), "B"))
+
+        edda_c0 = merged(bsn, "c0", "0xEDDA")
+        edda_c4 = merged(bsn, "c4", "0xEDDA")
+        flat_c0 = [v for row in edda_c0[2] for v in row]
+        flat_c4 = [v for row in edda_c4[2] for v in row]
+        with (ROOT / "experiments/C/EDDA_C.csv").open(encoding="utf-8-sig", newline="") as stream:
+            rows = list(csv.DictReader(stream, delimiter=";"))
+        for row in rows:
+            index = (int(row["BIN"], 16) - 0xEDDA) // 2
+            self.assertEqual(flat_c0[index], int(row["C0 RAW"]))
+            self.assertEqual(flat_c4[index], int(row["C4 RAW"]))
+
+    @staticmethod
+    def pair_stats(data, family_id, a, b):
+        family = data["families"][family_id]
+        ia = next(i for i, v in enumerate(family["variants"]) if v["id"] == a)
+        ib = next(i for i, v in enumerate(family["variants"]) if v["id"] == b)
+        by_key, affected = {}, []
+        data_maps = axis_maps = axis_only = 0
+        for key, info in data["catalog"].items():
+            def raw_for(vid):
+                entry = family["overrides"].get(vid, {}).get(key) or family["base"][key]
+                return entry[0], entry[1] or [0], entry[2]
+
+            ax, ay, ar = raw_for(a)
+            bx, by, br = raw_for(b)
+            diffs = [y - x for row_a, row_b in zip(ar, br)
+                     for x, y in zip(row_a, row_b) if x != y]
+            ax_changed, ay_changed = ax != bx, ay != by
+            data_changed = bool(diffs)
+            data_maps += data_changed
+            axis_maps += ax_changed or ay_changed
+            axis_only += (not data_changed) and (ax_changed or ay_changed)
+            if data_changed or ax_changed or ay_changed:
+                item = {
+                    "k": key, "changed": len(diffs), "total": info[1] * info[2],
+                    "mind": min(diffs) if diffs else 0, "maxd": max(diffs) if diffs else 0,
+                    "maxabs": max((abs(v) for v in diffs), default=0),
+                    "data_changed": data_changed, "axchg": ax_changed, "aychg": ay_changed,
+                }
+                affected.append(item)
+                by_key[key] = item
+        return {
+            "bytes": family["variants"][ia]["distance"][ib], "data_maps": data_maps,
+            "axis_maps": axis_maps, "axis_only": axis_only, "affected": affected, "by_key": by_key,
+        }
+
+    def test_compare_pair_statistics(self):
+        data = lab.compare_data()
+        stock_main = self.pair_stats(data, "3bhl", "stock", "main")
+        self.assertEqual((stock_main["bytes"], stock_main["data_maps"], stock_main["axis_maps"],
+                          stock_main["axis_only"], len(stock_main["affected"])),
+                         (6580, 92, 24, 6, 98))
+        edda = stock_main["by_key"]["0xEDDA"]
+        self.assertEqual((edda["changed"], edda["total"], edda["mind"], edda["maxd"]),
+                         (236, 240, -3278, 7209))
+        bsn_stock = self.pair_stats(data, "3bsn", "stock", "pauluse2n")
+        self.assertEqual((bsn_stock["bytes"], bsn_stock["data_maps"], len(bsn_stock["affected"])),
+                         (2069, 18, 18))
+        bsn_a = self.pair_stats(data, "3bsn", "stock", "a")
+        self.assertEqual((bsn_a["bytes"], bsn_a["data_maps"], bsn_a["affected"]), (35, 0, []))
+        c0_c4 = self.pair_stats(data, "3bsn", "c0", "c4")
+        self.assertEqual((c0_c4["bytes"], c0_c4["data_maps"], len(c0_c4["affected"])), (112, 1, 1))
+        self.assertEqual(c0_c4["by_key"]["0xEDDA"]["changed"], 55)
+
+    def test_3bhl_comparison_bytes_and_maps_csv(self):
+        data = lab.compare_data()
+        stats = self.pair_stats(data, "3bhl", "stock", "main")
         stock = (ROOT / "binaries/3BHL_Lacetti_1.4_STOCK_32K.bin").read_bytes()
         tune = (ROOT / "binaries/3BHL_main_noEGR_E2_32K.bin").read_bytes()
         with (ROOT / "comparisons/3BHL/noEGR_E2_bytes.csv").open(
@@ -81,39 +174,37 @@ class RepositoryRegressionTests(unittest.TestCase):
             rows = [row for row in reader if row]
         expected = [(off, a, b) for off, (a, b) in enumerate(zip(stock, tune)) if a != b]
         self.assertEqual(len(rows), 6580)
-        self.assertEqual(len(rows), len(expected))
         for row, (off, a, b) in zip(rows, expected):
             self.assertEqual(row, [f"0x{off + 0x8000:04X}", f"0x{off:04X}",
                                     f"{a:02X}", f"{b:02X}"])
-
-    def test_3bhl_maps_csv_matches_comparison_data(self):
-        data = lab.bhl_data()
         with (ROOT / "comparisons/3BHL/noEGR_E2_vs_stock_maps.csv").open(
                 encoding="utf-8-sig", newline="") as stream:
-            rows = list(csv.DictReader(stream, delimiter=";"))
-        self.assertEqual(len(rows), 98)
-        self.assertEqual([row["BIN"] for row in rows],
-                         sorted(data["affected"], key=lambda k: int(k, 16)))
-        self.assertEqual(sum(row["Данные изменены"] == "True" for row in rows), 92)
-        self.assertEqual(sum(row["Данные изменены"] == "False" for row in rows), 6)
-        for row in rows:
-            item = data["maps"][row["BIN"]]
+            maps = list(csv.DictReader(stream, delimiter=";"))
+        self.assertEqual(len(maps), 98)
+        self.assertEqual([row["BIN"] for row in maps],
+                         sorted(stats["by_key"], key=lambda k: int(k, 16)))
+        self.assertEqual(sum(row["Данные изменены"] == "True" for row in maps), 92)
+        self.assertEqual(sum(row["Данные изменены"] == "False" for row in maps), 6)
+        for row in maps:
+            item = stats["by_key"][row["BIN"]]
             self.assertEqual(int(row["Δ ячеек"]), item["changed"])
             self.assertEqual(int(row["Всего"]), item["total"])
             self.assertEqual(int(row["Макс |Δ RAW|"]), item["maxabs"])
             self.assertEqual(row["Оси X изменены"], str(item["axchg"]))
             self.assertEqual(row["Оси Y изменены"], str(item["aychg"]))
-        edda = next(row for row in rows if row["BIN"] == "0xEDDA")
+        edda = next(row for row in maps if row["BIN"] == "0xEDDA")
         self.assertEqual((edda["Δ ячеек"], edda["Всего"], edda["Макс |Δ RAW|"]),
                          ("236", "240", "7209"))
 
-    def test_3bhl_html_matches_generated_output(self):
-        html = lab.bhl_compare()
+    def test_compare_html_matches_generated_output(self):
+        html = lab.compare_page()
         self.assertTrue(html.startswith(b"<!doctype html>"))
         self.assertNotIn(b"__DATA__", html)
-        self.assertEqual(html, (ROOT / "site/3bhl.html").read_bytes())
+        self.assertEqual(html, (ROOT / "site/compare.html").read_bytes())
         index = (ROOT / "site/index.html").read_text(encoding="utf-8")
-        self.assertIn("3bhl.html", index)
+        self.assertIn("compare.html", index)
+        redirect = (ROOT / "site/3bhl.html").read_text(encoding="utf-8")
+        self.assertIn("compare.html?family=3bhl&a=stock&b=main", redirect)
 
     def test_edda_csv_has_240_points_and_expected_distribution(self):
         with (ROOT / "experiments/C/EDDA_C.csv").open(encoding="utf-8-sig", newline="") as stream:

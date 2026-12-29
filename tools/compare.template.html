@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Интерактивное сравнение прошивок Sirius D42 3BHL и 3BSN с выбором пары блоков.">
+<title>Sirius D42 Lab · Сравнение прошивок</title>
+<style>
+:root{color-scheme:light;--ink:#172e45;--muted:#60748a;--line:#dce4ec;--bg:#f2f5f8;--teal:#087f75;--warn:#7c4c16}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal)}header{background:#10283e;color:#fff;padding:18px max(22px,calc((100vw - 1440px)/2))}
+.wrap{max-width:1440px;margin:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.brand{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#7fe3d1;font-weight:800}.car{color:#c0d0df;font-size:13px}.wrap nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}.wrap nav a{color:#c6d2e1;text-decoration:none;font-weight:650;font-size:13px;padding:7px 10px;border-radius:8px}.wrap nav a.on,.wrap nav a:hover{color:#62eacc;background:#224258}
+main{max-width:1440px;margin:auto;padding:22px}h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:6px 0 8px}h2{font-size:18px;margin:0 0 5px}h3{font-size:15px;margin:0 0 5px}.eyebrow{font-size:11px;letter-spacing:1.5px;color:var(--teal);font-weight:800;text-transform:uppercase}.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:6px 0 16px}.sub{color:var(--muted);max-width:900px;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:15px}.tile,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 9px #132a4008}.tile{padding:14px 16px}.tile strong{display:block;font-size:24px}.tile small{color:var(--muted);font-size:12px}.panel{padding:18px;margin-bottom:15px;min-width:0}.pos{color:#a34800}.neg{color:#1f5d99}
+.note{border-left:4px solid #d18a28;background:#fff7e8;border-radius:10px;padding:12px 14px;color:var(--warn);font-size:13px;margin-bottom:15px}.muted{color:var(--muted);font-size:13px}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.warn{color:#a34800;font-weight:600}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:15px;align-items:start}.side{display:flex;flex-direction:column;gap:15px;position:sticky;top:10px}.side .panel{margin-bottom:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.tabs button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;font-weight:650;cursor:pointer;min-width:200px}.tabs button small{font-weight:400;color:var(--muted);font-size:11px}.tabs button.on{background:#163c53;border-color:#163c53;color:#fff}.tabs button.on small{color:#b7d3df}
+.pickers{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:10px;align-items:end}.pickers label{display:block;font-size:12px;font-weight:700;color:var(--muted)}select{display:block;width:100%;margin-top:5px;border:1px solid #cbd6e1;background:#fff;border-radius:9px;padding:9px 11px;color:var(--ink);font:inherit;font-size:14px;min-width:0}
+button{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid #d4dde7;border-radius:9px;padding:7px 11px;font-size:13px;font-weight:650}button:hover{border-color:#139d91}button:focus-visible,select:focus-visible{outline:3px solid #f3a949}
+.swap{height:39px;padding:0 12px;white-space:nowrap}.presets{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.presets button{background:#f4f7fa;border-color:transparent;font-size:12px;padding:6px 9px}.presets button.on{background:#dff4ef;color:#075f58}.presetlabel{font-size:11px;color:var(--muted);font-weight:700;margin:11px 0 0}
+.pairinfo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.paircard{background:#f5f8fb;border-radius:10px;padding:10px 11px;min-width:0}.paircard span.tag{display:inline-block;font-size:10px;letter-spacing:.8px;text-transform:uppercase;font-weight:800;color:var(--teal);margin-bottom:3px}.paircard strong{display:block;font-size:14px}.paircard .small{margin-top:3px;overflow-wrap:anywhere}
+.controls{display:grid;grid-template-columns:minmax(250px,1.4fr) minmax(260px,1fr);gap:12px;align-items:end}.controls>label{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.seg{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.seg button{background:#f4f7fa;border-color:transparent}.seg button.on{background:#163c53;color:#fff}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.pill{display:inline-block;background:#edf5f7;color:#0d5e63;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700}.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0 14px}.gradient{display:inline-block;height:10px;width:170px;border-radius:10px;background:linear-gradient(90deg,#3670ab,#dce9f5,#f5efe1,#b94b1b)}.gradient.raw{background:linear-gradient(90deg,#eef4fa,#007066)}
+.scroll{overflow:auto;max-height:60vh}.tall{max-height:520px}.scroll table{border-collapse:separate;border-spacing:3px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:6px 7px;border-bottom:1px solid #e8edf2;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+#heat th{font-size:11px;color:var(--muted);font-weight:700;padding:4px 3px;text-align:center;border:0}#heat th:first-child{text-align:right;padding-right:6px}#heat td{min-width:46px;text-align:center;padding:7px 3px;border-radius:5px;cursor:pointer;font-weight:650;font-size:11px;line-height:1.15;border:1px solid transparent}#heat td:hover,#heat td:focus-visible{outline:2px solid #0b8176;outline-offset:1px}#heat td.pick{outline:2px solid #10283e;outline-offset:-2px}
+.list th{position:sticky;top:0;background:#fff;z-index:1}.list td{font-size:12px}.list button{padding:5px 8px;font-size:12px}.small{font-size:11px;color:var(--muted)}
+.empty{padding:22px 8px!important;text-align:center!important;color:var(--muted);white-space:normal!important}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.detail{background:#f2f6f9;padding:10px;border-radius:9px;min-width:0}.detail span{font-size:11px;color:var(--muted);display:block}.detail strong{font-size:15px;overflow-wrap:anywhere}.values{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.values>div{background:#f2f6f9;border-radius:9px;padding:9px;min-width:0}.values small{display:block;color:var(--muted);font-size:11px;overflow-wrap:anywhere}.values b{display:block;font-size:20px;margin-top:2px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}.dot.a{background:#5268c9}.dot.b{background:#008c7e}
+#plot{margin-top:10px}#plot svg{width:100%;height:auto;display:block}.foot{padding:8px 0 0;color:var(--muted);font-size:12px}footer{padding:14px 4px 30px;color:var(--muted);font-size:12px}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.side{position:static;display:grid;grid-template-columns:1fr 1fr}.side .panel{height:100%}}@media(max-width:760px){.tiles{grid-template-columns:1fr 1fr}.controls{grid-template-columns:1fr}.seg{justify-content:flex-start}.side{display:block}.side .panel{margin-bottom:12px}main{padding:14px}.panel,.paircard{padding:14px}.pickers{grid-template-columns:1fr}.swap{width:100%}.pairinfo{grid-template-columns:1fr}.tabs button{min-width:0;flex:1 1 180px}}
+</style></head>
+<body><header><div class="wrap"><div class="brand">SIRIUS D42 · Calibration research</div><div class="car" id="car"></div><nav><a href="./">EDDA 3BSN</a><a class="on" href="./compare.html">Все прошивки</a><a href="./compare.html?family=3bhl&amp;a=stock&amp;b=main">3BHL noEGR E2</a><a href="https://github.com/topsecret08/Sirius-D42-Lab" target="_blank" rel="noopener">GitHub ↗</a></nav></div></header>
+<main>
+<div class="head"><div><div class="eyebrow">03 / Интерактивное сравнение</div><h1>Все прошивки: выберите пару</h1><p class="sub">Сравнение блоков калибровок <b>3BHL 1.4</b> и <b>3BSN 1.6 MT</b> по всем 398 таблицам. Выберите семейство, затем блоки <b>A</b> (база) и <b>B</b> (вариант). Доступны разности RAW и %, исходные сетки и полный список затронутых карт.</p></div><button id="export">↓ CSV выбранной карты</button></div>
+<div class="note"><b>Исследовательское сравнение, не рекомендация к прошивке.</b> Назначение многих карт и физические единицы не подтверждены. Изменение RAW не доказывает прирост мощности, безопасность смеси или отсутствие детонации. Сравнение ведётся только внутри одного семейства. Варианты <span class="mono">A/B/C0/C4</span> — стендовые эксперименты 3BSN. Блок <span class="mono">3BHL main noEGR E2</span> имеет корректную эмпирическую CRC; файл <span class="mono">check_sum_fix</span> не включён, так как меняет байты <span class="mono">0x7FE0–0x7FE1</span> и ломает контрольное поле.</div>
+<div class="tabs" id="familyTabs"></div>
+<section class="panel" id="pairPanel">
+<h2>Выбор пары</h2><p class="muted" id="familyNote"></p>
+<div class="pickers">
+<label>A · база<select id="a"></select></label>
+<button class="swap" id="swap" type="button" title="Поменять A и B">⇄ Поменять</button>
+<label>B · сравниваемый<select id="b"></select></label>
+</div>
+<p class="presetlabel">Быстрый выбор пары</p><div class="presets" id="pairPresets"></div>
+<div class="pairinfo" id="pairInfo"></div>
+</section>
+<div class="tiles" id="summary"></div>
+<div class="layout"><div>
+<section class="panel" id="compare">
+<div class="controls"><label>Карта · адрес полного BIN<select id="map"></select></label><div><label>Режим отображения</label><div class="seg" id="modes"><button data-m="0">Δ RAW</button><button data-m="1">Δ %</button><button data-m="2">A · база</button><button data-m="3">B · вариант</button></div></div></div>
+<div class="presetlabel">Карты</div><div class="presets" id="presets"></div>
+</section>
+<div class="tiles" id="tiles"></div>
+<section class="panel"><div class="row between"><h2 id="title"></h2><span class="pill" id="flag"></span></div><div class="legend" id="legend"></div><div class="scroll"><table id="heat"></table></div><div class="foot" id="axes"></div></section>
+<section class="panel"><h2>Выбранная ячейка</h2><div class="details" id="cellDetails"></div></section>
+</div>
+<aside class="side">
+<section class="panel"><h2>Профиль</h2><div class="row between"><strong id="slice"></strong><span class="pill" id="cellDelta"></span></div><div class="muted" id="hint"></div><div id="plot"></div><div class="values" id="values"></div></section>
+<section class="panel"><h2 id="about"></h2><p class="muted" id="desc"></p><div class="small" id="axisdetail"></div><p class="small">Данные сравнения: <a href="https://github.com/topsecret08/Sirius-D42-Lab/blob/main/comparisons/variants.json">comparisons/variants.json ↗</a><br>Блок 3BHL main: <a href="https://github.com/topsecret08/Sirius-D42-Lab/blob/main/binaries/3BHL_main_noEGR_E2_32K.bin">3BHL_main_noEGR_E2_32K.bin ↗</a><br>Методика: <a href="https://github.com/topsecret08/Sirius-D42-Lab/blob/main/docs/analysis.md">docs/analysis.md ↗</a></p></section>
+</aside></div>
+<section class="panel"><h2>Затронутые карты</h2><p class="muted"><span id="affectedNote"></span> Нажмите «Открыть», чтобы перейти к карте. Δ RAW — разница по индексам; при различающихся осях физическое сравнение делается в режиме Δ с интерполяцией. Кнопка «Открыть» переключает на Δ RAW.</p><div class="scroll tall"><table class="list" id="mapList"></table></div></section>
+<footer>Данные: <a href="https://github.com/topsecret08/Sirius-D42-Lab">Sirius-D42-Lab</a>. Блоки 32 КиБ соответствуют области <span class="mono">0x8000–0xFFFF</span> полного образа. RAW — значения из файла, не измерения двигателя. <a href="https://github.com/topsecret08/Sirius-D42-Lab/blob/main/docs/analysis.md">Методика ↗</a> · <a href="https://github.com/topsecret08/Sirius-D42-Lab/blob/main/docs/compatibility.md">Совместимость ↗</a></footer>
+</main>
+<script>
+"use strict";
+const D=__DATA__,$=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q));
+const ign=['0xADA0','0xAE90','0xAF80','0xB070'];
+const ALL_KEYS=Object.keys(D.catalog).sort((a,b)=>parseInt(a,16)-parseInt(b,16));
+const num=(v,f=2)=>Number.isFinite(v)?v.toLocaleString('ru-RU',{maximumFractionDigits:f,minimumFractionDigits:f}):'—';
+const signed=(v,f=2)=>!Number.isFinite(v)?'—':(v>0?'+':'')+num(v,f);
+const avg=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const hex=n=>'0x'+n.toString(16).toUpperCase().padStart(4,'0');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eq=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+const normY=e=>e[1].length?e[1]:[0];
+const PRESETS=[['EDDA','0xEDDA',0],['EDDA Δ%','0xEDDA',1],['ADA0','0xADA0',0],['AE90','0xAE90',0],['AF80','0xAF80',0],['B070','0xB070',0],['F612','0xF612',0],['EA72','0xEA72',0],['EBF2','0xEBF2',0],['C080','0xC080',0],['D4A4','0xD4A4',0],['DB5C','0xDB5C',0]];
+let famId, fam, aId, bId, va, vb, mode=0, cur, ri=0, ci=0, pairInfo, pairCache={}, selectedMap='0xEDDA';
+
+function mapInfo(k){const c=D.catalog[k];return {bits:c[0],bytes:c[0]/8,nx:c[1],ny:c[2],ax:c[3],ay:c[4]};}
+function mapFor(f,vid,k){
+  const ov=f.overrides[vid];
+  const raw=(ov&&ov[k])||f.base[k];
+  return {x:raw[0],y:normY(raw),raw:raw[2]};
+}
+function variantById(f,id){return f.variants.find(v=>v.id===id);}
+function variantIndex(f,id){return f.variants.findIndex(v=>v.id===id);}
+function tile(t,v,sub,c=''){return `<div class="tile"><small>${t}</small><strong class="${c}">${v}</strong><small>${sub}</small></div>`;}
+function mapLabel(k){
+  const m=mapInfo(k),label=k==='0xEDDA'?' · EDDA':ign.includes(k)?' · УОЗ?':k==='0xF612'?' · F612':'';
+  return k+label+' · '+m.nx+'×'+m.ny;
+}
+function fillVariants(sel, f, selected){
+  sel.innerHTML='';
+  const groups=[];
+  for(const v of f.variants){let g=groups.find(x=>x.name===v.group);if(!g){g={name:v.group,items:[]};groups.push(g);}g.items.push(v);}
+  for(const g of groups){const og=document.createElement('optgroup');og.label=g.name;for(const v of g.items){const o=document.createElement('option');o.value=v.id;o.textContent=v.name;og.append(o);}sel.append(og);}
+  sel.value=selected;
+}
+function computeStats(fid,a,b){
+  const f=D.families[fid],ia=variantIndex(f,a),ib=variantIndex(f,b),affected=[],byKey={};
+  let dataMaps=0,axisMaps=0,axisOnly=0;
+  for(const k of ALL_KEYS){
+    const info=mapInfo(k),A=mapFor(f,a,k),B=mapFor(f,b,k);
+    let changed=0,mind=0,maxd=0,maxabs=0;
+    for(let i=0;i<info.ny;i++){
+      const ar=A.raw[i],br=B.raw[i];
+      for(let j=0;j<info.nx;j++){
+        const d=br[j]-ar[j];
+        if(d){changed++;if(changed===1||d<mind)mind=d;if(changed===1||d>maxd)maxd=d;if(Math.abs(d)>maxabs)maxabs=Math.abs(d);}
+      }
+    }
+    const axchg=!eq(A.x,B.x),aychg=!eq(A.y,B.y),data_changed=changed>0;
+    if(data_changed)dataMaps++;
+    if(axchg||aychg)axisMaps++;
+    if(!data_changed&&(axchg||aychg))axisOnly++;
+    if(data_changed||axchg||aychg){const item={k,changed,total:info.nx*info.ny,mind,maxd,maxabs,data_changed,axchg,aychg};affected.push(item);byKey[k]=item;}
+  }
+  const bytes=f.variants[ia].distance[ib];
+  return {bytes,bytes_pct:bytes*100/32768,dataMaps,axisMaps,axisOnly,affected,byKey};
+}
+function renderFamilyTabs(){
+  $('familyTabs').innerHTML=Object.entries(D.families).map(([id,f])=>`<button type="button" data-fam="${id}" class="${id===famId?'on':''}"><span>${esc(f.label)}</span><small>${f.variants.length} блоков · выбор A и B</small></button>`).join('');
+}
+function renderPairInfo(){
+  const card=(tag,v)=>`<div class="paircard"><span class="tag">${tag}</span><strong>${esc(v.name)}</strong><div class="small">${esc(v.group)} · ${esc(v.source)}</div><div class="small mono">SHA-256 ${esc(v.sha256)}</div><div class="small">CRC ${v.crc_ok?'OK':'НЕ СХОДИТСЯ'} · 0x${esc(v.crc)} · карт от стока: ${v.changed_maps}</div></div>`;
+  $('pairInfo').innerHTML=card('A · база',va)+card('B · сравниваемый',vb);
+}
+function renderSummary(){
+  const p=pairInfo;
+  $('summary').innerHTML=tile('Отличается байт',num(p.bytes,0),`из 32 768 байт (${num(p.bytes_pct,2)}%)`)+tile('Карт с новыми данными',p.dataMaps,'из 398 в каталоге')+tile('Карт с другими осями',p.axisMaps,'включая '+p.axisOnly+' только с осями')+tile('CRC блока B',vb.crc_ok?'OK':'ОШИБКА','поле 0x7FE2–0x7FE3: 0x'+vb.crc,vb.crc_ok?'':'warn');
+  $('car').textContent=fam.car;
+  $('familyNote').textContent=fam.note;
+}
+function renderPairPresets(){
+  $('pairPresets').innerHTML='';
+  for(const p of fam.pairs){const b=document.createElement('button');b.type='button';b.textContent=p.label;b.dataset.a=p.a;b.dataset.b=p.b;b.classList.toggle('on',p.a===aId&&p.b===bId);$('pairPresets').append(b);}
+}
+function rebuildMapSelect(preferred){
+  const sel=$('map'),affected=pairInfo.affected,affSet=new Set(affected.map(x=>x.k));
+  sel.innerHTML='';
+  const add=(label,keys,delta)=>{if(!keys.length)return;const g=document.createElement('optgroup');g.label=label;for(const k of keys){const m=pairInfo.byKey[k],o=document.createElement('option');o.value=k;let text=mapLabel(k);if(delta&&m)text+=m.data_changed?` · Δ ${m.changed}/${m.total}`:' · только оси';o.textContent=text;g.append(o);}sel.append(g);};
+  if(affected.length)add(`Отличия A ↔ B (${affected.length})`,affected.map(x=>x.k),true);
+  add(`Остальные карты (${ALL_KEYS.length-affSet.size})`,ALL_KEYS.filter(k=>!affSet.has(k)),false);
+  selectedMap=(preferred&&D.catalog[preferred])?preferred:(affected.length?affected[0].k:'0xEDDA');
+  sel.value=selectedMap;
+}
+function writeUrl(){
+  const q=new URLSearchParams({family:famId,a:aId,b:bId,map:cur?cur.k:selectedMap,mode:String(mode)});
+  history.replaceState(null,'',location.pathname+'?'+q.toString());
+}
+function activatePair(a,b,preferred,reset){
+  aId=a;bId=b;va=variantById(fam,aId);vb=variantById(fam,bId);
+  $('a').value=aId;$('b').value=bId;
+  pairInfo=computeStats(famId,aId,bId);
+  renderPairInfo();renderSummary();renderPairPresets();
+  rebuildMapSelect(preferred);
+  draw(reset!==false);
+  writeUrl();
+}
+function switchFamily(id,keepMap){
+  famId=id;fam=D.families[famId];
+  renderFamilyTabs();
+  fillVariants($('a'),fam,fam.defaults[0]);fillVariants($('b'),fam,fam.defaults[1]);
+  $('a').value=fam.defaults[0];$('b').value=fam.defaults[1];
+  activatePair(fam.defaults[0],fam.defaults[1],keepMap?selectedMap:'0xEDDA',true);
+}
+function span(x,t){
+  if(x.length===1)return x[0]===t?[0,0,0]:null;
+  if(t<x[0]||t>x.at(-1)||x.some((v,i)=>i&&v<=x[i-1]))return null;
+  let j=Math.max(1,x.findIndex(v=>v>=t));return [j-1,j,(t-x[j-1])/(x[j]-x[j-1])];
+}
+function project(src,X,Y){
+  if(eq(src.x,X)&&eq(src.y,Y))return src.raw;
+  const coord=(s,t,i)=>s.length===t.length&&s.every((v,j)=>v===t[j])?[i,i,0]:span(s,t[i]);
+  return Y.map((y0,i)=>X.map((x0,j)=>{const p=coord(src.x,X,j),q=coord(src.y,Y,i);if(!p||!q)return NaN;const f=r=>src.raw[r][p[0]]*(1-p[2])+src.raw[r][p[1]]*p[2];return f(q[0])*(1-q[2])+f(q[1])*q[2];}));
+}
+function tintDelta(v,lim){
+  if(!Number.isFinite(v))return 'background:#eef1f4;color:#929aa3';
+  const f=Math.min(1,Math.abs(v)/(lim||1)),end=v<0?[54,112,171]:[185,75,27];
+  return `background:rgb(${end.map((n,i)=>Math.round([244,248,251][i]*(1-f)+n*f)).join(',')});color:${f>.66?'white':'#172e42'}`;
+}
+function tintRaw(v,lo,hi){
+  if(!Number.isFinite(v))return 'background:#eef1f4;color:#929aa3';
+  const f=hi===lo?.45:Math.max(0,Math.min(1,(v-lo)/(hi-lo)));
+  return `background:rgb(${[238,244,250].map((n,i)=>Math.round(n*(1-f)+[0,112,102][i]*f)).join(',')});color:${f>.66?'white':'#172e42'}`;
+}
+function cellDeltaText(v){
+  if(!Number.isFinite(v))return '—';
+  if(mode===1)return signed(v,2)+'%';
+  return Number.isInteger(v)?signed(v,0):signed(v,1);
+}
+function draw(reset=false){
+  const k=$('map').value||selectedMap,info=mapInfo(k),A=mapFor(fam,aId,k),B=mapFor(fam,bId,k);
+  const same=eq(A.x,B.x)&&eq(A.y,B.y),gridB=mode===3;
+  const X=gridB?B.x:A.x,Y=gridB?B.y:A.y;
+  const ma=gridB?project(A,B.x,B.y):A.raw,mb=gridB?B.raw:project(B,A.x,A.y);
+  const rawMode=mode>=2,unit=mode===1?'%':'';
+  selectedMap=k;
+  const data=ma.map((r,i)=>r.map((t,j)=>{const u=mb[i][j];return mode===0?u-t:mode===1?(t?(u-t)*100/t:NaN):mode===2?t:u;}));
+  const arr=data.flat().filter(Number.isFinite),lo=arr.length?Math.min(...arr):NaN,hi=arr.length?Math.max(...arr):NaN,mean=arr.length?avg(arr):NaN,lim=rawMode?0:Math.max(Math.abs(lo),Math.abs(hi));
+  const diff=pairInfo.byKey[k];
+  ri=reset?(Y.length>1?Math.max(0,Math.min(Y.length-1,Math.round((Y.length-1)*0.55))):0):Math.max(0,Math.min(Y.length-1,ri));
+  ci=reset?Math.max(0,Math.min(X.length-1,X.length>3?X.length-3:X.length-1)):Math.min(X.length-1,ci);
+  cur={k,info,mode,X,Y,ma,mb,data,rawMode,same,bytes:info.bytes};
+  all('#modes button').forEach((e,i)=>e.classList.toggle('on',i===mode));
+  const up=arr.filter(v=>v>0).length,down=arr.filter(v=>v<0).length;
+  const rawLabel=mode===3?'B · '+esc(vb.name):'A · '+esc(va.name);
+  $('tiles').innerHTML=tile(rawMode?'Среднее RAW':'Средняя разница',rawMode?num(mean,1):signed(mean,2)+unit,`${arr.length} из ${X.length*Y.length} сопоставимых точек`,rawMode?'':mean>0?'pos':mean<0?'neg':'')+
+    tile('Минимум',rawMode?num(lo,0):signed(lo,2)+unit,rawMode?'исходное значение':`${down} ниже базы`,!rawMode&&lo<0?'neg':'')+
+    tile('Максимум',rawMode?num(hi,0):signed(hi,2)+unit,rawMode?'исходное значение':`${up} выше базы`,!rawMode&&hi>0?'pos':'')+
+    tile('Изменено данных',diff&&diff.data_changed?diff.changed+' / '+diff.total:'0 / '+info.nx*info.ny,diff&&(diff.axchg||diff.aychg)?'оси отличаются':'оси совпадают');
+  $('title').textContent=mapLabel(k)+' · U'+info.bits;
+  $('flag').textContent=diff&&diff.data_changed?`Δ ${diff.changed} ячеек · макс |Δ| ${num(diff.maxabs,diff.maxabs<10?2:0)}`:(diff&&(diff.axchg||diff.aychg)?'Только оси':'Без отличий в паре');
+  $('legend').innerHTML=rawMode?`<span class="gradient raw"></span> Светлее — меньше, темнее — больше RAW · ${rawLabel}`:`<span>−${num(lim,1)}${unit}</span><span class="gradient"></span><span>+${num(lim,1)}${unit} · синий ниже A, оранжевый выше A</span>`;
+  $('heat').innerHTML='<thead><tr><th>Y / X</th>'+X.map(v=>`<th>${v}</th>`).join('')+'</tr></thead><tbody>'+data.map((row,i)=>`<tr><th>${info.ay?Y[i]:'—'}</th>`+row.map((v,j)=>{const style=rawMode?tintRaw(v,lo,hi):tintDelta(v,lim);const tt=`A (${va.name}): ${num(ma[i][j],2)} · B (${vb.name}): ${num(mb[i][j],2)}`;return `<td tabindex="0" data-i="${i}" data-j="${j}" style="${style}" title="${esc(tt)}">${rawMode?num(v,0):cellDeltaText(v)}</td>`}).join('')+'</tr>').join('')+'</tbody>';
+  $('axes').innerHTML=`X ${info.ax}${info.ay?' · Y '+info.ay:''} · BIN ${k} / блок 32 КиБ ${hex(+k-32768)} · U${info.bits}. <span class="${same?'':'warn'}">${same?'Оси A и B совпадают.':rawMode?'Оси A и B различаются; показана исходная сетка '+(mode===3?'B':'A')+'.':'Оси A и B различаются; B пересчитана на сетку A линейной интерполяцией без экстраполяции.'}</span> ${mode===1?'При нуле в базе процент не определён.':''}`;
+  $('about').textContent=k==='0xEDDA'?'Коэффициент EDDA':ign.includes(k)?'Кандидат на карту УОЗ':k==='0xF612'?'Целевое значение':'Карта '+k;
+  $('desc').textContent=k==='0xEDDA'?'По разметке проекта EDDA используется как RAW / 32 768; физический смысл результата не установлен. Разница коэффициента не равна приросту мощности или топлива.':ign.includes(k)?'Одна из четырёх карт, связанных с октановым вариантом. Перевод RAW в градусы не подтверждён.':k==='0xF612'?'Код допускает прямую запись или постепенное изменение E658; физические единицы не установлены.':'Назначение и физические единицы этой таблицы в проекте не подтверждены; показаны RAW-значения.';
+  $('axisdetail').innerHTML='<details><summary>Оси A и B</summary>'+[0,1].filter(i=>i===0||info.ay).map(i=>`<p class="small">${i?'Y':'X'} · ${esc(i?info.ay:info.ax)}</p><div class="small">A: ${(i?A.y:A.x).join(', ')}</div><div class="small">B: ${(i?B.y:B.x).join(', ')}</div>`).join('')+'</details>';
+  selectCell();drawMapList();syncPresets(k,mode);
+}
+function selectCell(){
+  all('#heat .pick').forEach(e=>e.classList.remove('pick'));
+  const row=$('heat').rows[ri+1];if(!row)return;const cell=row.cells[ci+1];if(!cell)return;cell.classList.add('pick');
+  const {k,info,X,Y,ma,mb,rawMode,same}=cur,u=ma[ri][ci],v=mb[ri][ci],uOk=Number.isFinite(u),vOk=Number.isFinite(v),dv=vOk&&uOk?v-u:NaN,dp=uOk&&u&&vOk?(v-u)/u*100:NaN,addr=hex(+k+(ri*X.length+ci)*cur.bytes);
+  const aLabel='A · '+va.name+(mode===3&&!same?' (на сетке B)':''),bLabel='B · '+vb.name+(mode!==3&&!same?' (на сетке A)':'');
+  $('slice').textContent=Y.length>1?'X = '+X[ci]:'X · '+info.ax;
+  $('hint').textContent='RAW по вертикали · '+(Y.length>1?'ось Y по горизонтали':'ось X по горизонтали');
+  $('cellDelta').textContent=rawMode?(mode===2?'A · база':'B · вариант'):(Number.isFinite(dv)?'Δ RAW '+signed(dv,2)+(Number.isFinite(dp)?' · '+signed(dp,2)+'%':''):'—');
+  const t=Y.length>1?Y:X,idx=Y.length>1?ri:ci,series=[ma,mb].map(grid=>Y.length>1?grid.map(r=>r[ci]):grid[0]),vals=series.flat().filter(Number.isFinite),mn=vals.length?Math.min(...vals):0,mx=vals.length?Math.max(...vals):1,spanv=mx-mn||1;
+  let scale=t.every((z,i)=>!i||z>t[i-1]),xx=i=>53+300*(scale?(t[i]-t[0])/(t.at(-1)-t[0]||1):i/Math.max(1,t.length-1)),yy=z=>150-125*(z-mn)/spanv;
+  let svg='<svg viewBox="0 0 375 185" role="img" aria-label="Профиль A и B">';
+  for(let n=0;n<=4;n++){const z=mn+spanv*n/4;svg+=`<path d="M53 ${yy(z)}H353" stroke="#dfe6ef"/><text x="47" y="${yy(z)+4}" text-anchor="end" font-size="11" fill="#546881">${num(z,spanv<4?1:0)}</text>`;}
+  svg+=`<path d="M${xx(idx)} 17V155" stroke="#586e86" stroke-dasharray="3 3"/>`;
+  let last=-999;for(let i=0;i<t.length;i++)if((xx(i)-last>=50&&xx(i)<315)||i===t.length-1){svg+=`<text x="${xx(i)}" y="174" text-anchor="middle" font-size="11" fill="#546881">${t[i]}</text>`;last=xx(i);}
+  series.forEach((arr,j)=>{let path='',col=j?'#008c7e':'#5268c9';arr.forEach((z,i)=>{if(Number.isFinite(z))path+=(Number.isFinite(arr[i-1])?'L':'M')+xx(i)+' '+yy(z)+' ';});svg+=`<path d="${path}" fill="none" stroke="${col}" stroke-width="2.6" ${j?'stroke-dasharray="6 3"':''}/>`;arr.forEach((z,i)=>{if(Number.isFinite(z))svg+=`<circle cx="${xx(i)}" cy="${yy(z)}" r="${idx===i?5:2.2}" fill="${col}" stroke="white" stroke-width="1"/>`;});});
+  $('plot').innerHTML=svg+'</svg>';
+  const coef=(raw)=>k==='0xEDDA'&&Number.isFinite(raw)?'<small>× '+num(raw/32768,4)+'</small>':'';
+  $('values').innerHTML=`<div><small><i class="dot a"></i>${esc(aLabel)}</small><b>${uOk?num(u,Number.isInteger(u)?0:2):'—'}</b>${coef(u)}</div><div><small><i class="dot b"></i>${esc(bLabel)}</small><b>${vOk?num(v,Number.isInteger(v)?0:2):'—'}</b>${coef(v)}</div>`;
+  const f=[['Полный адрес BIN',addr],['Смещение блока',hex(parseInt(addr,16)-0x8000)],['Y',Y.length>1?Y[ri]:'—'],['X RAW',X[ci]],['A RAW',uOk?num(u,2):'—'],['B RAW',vOk?num(v,2):'—'],['Δ RAW',Number.isFinite(dv)?signed(dv,2):'—'],['Δ %',Number.isFinite(dp)?signed(dp,2)+'%':'—'],['Карта',k+' · U'+info.bits],['Изменено ячеек',cur&&pairInfo.byKey[k]&&pairInfo.byKey[k].data_changed?pairInfo.byKey[k].changed+' / '+pairInfo.byKey[k].total:'0 / '+(info.nx*info.ny)],['Макс |Δ RAW|',pairInfo.byKey[k]&&pairInfo.byKey[k].data_changed?pairInfo.byKey[k].maxabs:0],['Оси',same?'совпадают':'отличаются']];
+  $('cellDetails').innerHTML=f.map(z=>`<div class="detail"><span>${esc(z[0])}</span><strong>${esc(z[1])}</strong></div>`).join('');
+}
+function drawMapList(){
+  const p=pairInfo;
+  if(!p.affected.length){
+    $('affectedNote').textContent=p.bytes?`В каталоге из 398 таблиц отличий нет: блоки различаются на ${num(p.bytes,0)} байт вне карт (конфигурация и/или контрольное поле).`:'Выбранные блоки совпадают.';
+    $('mapList').innerHTML='<tbody><tr><td class="empty" colspan="8">Нет карт с отличиями в выбранной паре.</td></tr></tbody>';return;
+  }
+  $('affectedNote').textContent=`Затронуто ${p.affected.length} карт: ${p.dataMaps} с изменёнными данными и ${p.axisOnly} только с изменёнными осями; оси изменены у ${p.axisMaps} карт.`;
+  const head=['Карта','32K','Размер','Данные','Δ RAW','Макс |Δ|','Оси',''];
+  let html='<thead><tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>';
+  for(const m of p.affected){
+    const info=mapInfo(m.k),axis=(m.axchg?'X':'')+(m.aychg?'Y':'')||'—';
+    html+=`<tr><td class="mono">${m.k}</td><td class="mono">${hex(+m.k-0x8000)}</td><td>${info.bits} бит · ${info.nx}×${info.ny}</td><td>${m.data_changed?m.changed+' / '+m.total:'только оси'}</td><td>${m.data_changed?signed(m.mind,0)+' … '+signed(m.maxd,0):'—'}</td><td>${m.data_changed?m.maxabs:'—'}</td><td>${axis}</td><td><button type="button" data-open="${m.k}">Открыть</button></td></tr>`;
+  }
+  $('mapList').innerHTML=html+'</tbody>';
+}
+function syncPresets(k,m){all('#presets button').forEach(b=>b.classList.toggle('on',b.dataset.k===k&&+b.dataset.m===m));}
+function openMap(k,m=0){if(!D.catalog[k])return;selectedMap=k;$('map').value=k;mode=m;draw(true);writeUrl();syncPresets(k,m);$('compare').scrollIntoView({behavior:'smooth',block:'start'});}
+$('familyTabs').onclick=e=>{const b=e.target.closest('button[data-fam]');if(!b)return;const id=b.dataset.fam;if(id===famId)return;switchFamily(id,true);};
+$('a').onchange=()=>{activatePair($('a').value,bId,selectedMap,true);};
+$('b').onchange=()=>{activatePair(aId,$('b').value,selectedMap,true);};
+$('swap').onclick=()=>{activatePair(bId,aId,selectedMap,true);};
+$('pairPresets').onclick=e=>{const b=e.target.closest('button[data-a]');if(b)activatePair(b.dataset.a,b.dataset.b,selectedMap,true);};
+$('map').onchange=()=>{draw(true);writeUrl();};
+all('#modes button').forEach((e,i)=>e.onclick=()=>{mode=i;draw(true);writeUrl();});
+$('heat').onclick=e=>{const {i,j}=e.target.dataset;if(i==null||j==null)return;ri=+i;ci=+j;selectCell();};
+$('heat').onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();ri=Math.max(0,Math.min(cur.Y.length-1,ri+(e.key==='ArrowDown')-(e.key==='ArrowUp')));ci=Math.max(0,Math.min(cur.X.length-1,ci+(e.key==='ArrowRight')-(e.key==='ArrowLeft')));selectCell();const pick=$('heat').querySelector('.pick');if(pick)pick.scrollIntoView({block:'nearest',inline:'nearest'});};
+$('mapList').onclick=e=>{const k=e.target.dataset.open;if(k)openMap(k,0);};
+$('export').onclick=()=>{
+  const {k,info,X,Y,ma,mb}=cur,lines=[['A','B','Карта','Сетка','X','Y','RAW A','RAW B','Δ RAW','Δ %']];
+  Y.forEach((y,i)=>X.forEach((x,j)=>{const u=ma[i][j],v=mb[i][j];lines.push([va.name,vb.name,k,mode===3?'B':'A',x,info.ay?y:'',...[u,v,v-u,u?(v-u)/u*100:NaN].map(n=>Number.isFinite(n)?String(+n.toFixed(5)).replace('.',','):'')]);}));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.map(r=>r.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download=`${famId}_${aId}_vs_${bId}_${k}_${mode>=2?'raw':'diff'}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+};
+function init(){
+  const params=new URLSearchParams(location.search);
+  let fid=params.get('family')||'3bhl';if(!D.families[fid])fid='3bhl';
+  famId=fid;fam=D.families[famId];
+  const m=params.get('mode');if(['0','1','2','3'].includes(m))mode=+m;
+  const ids=fam.variants.map(v=>v.id),pa=params.get('a'),pb=params.get('b'),pm=params.get('map');
+  aId=ids.includes(pa)?pa:fam.defaults[0];bId=ids.includes(pb)?pb:fam.defaults[1];
+  if(pm&&D.catalog[pm])selectedMap=pm;
+  renderFamilyTabs();
+  fillVariants($('a'),fam,aId);fillVariants($('b'),fam,bId);
+  $('a').value=aId;$('b').value=bId;
+  for(const [name,k,modeIdx] of PRESETS){const b=document.createElement('button');b.type='button';b.textContent=name;b.dataset.k=k;b.dataset.m=modeIdx;b.onclick=()=>openMap(k,modeIdx);$('presets').append(b);}
+  activatePair(aId,bId,selectedMap,true);
+  syncPresets(cur.k,mode);
+}
+init();
+</script></body></html>

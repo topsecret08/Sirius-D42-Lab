@@ -24,22 +24,23 @@ jobs:
         run: python tools/lab.py atlas /tmp/sirius-d42-atlas.html
       - name: Verify generated atlas
         run: test -s /tmp/sirius-d42-atlas.html && ! grep -q '__DATA__' /tmp/sirius-d42-atlas.html
-      - name: Build generated 3BHL comparison
-        run: python tools/lab.py bhl /tmp/sirius-d42-3bhl.html
-      - name: Verify generated 3BHL comparison
-        run: test -s /tmp/sirius-d42-3bhl.html && ! grep -q '__DATA__' /tmp/sirius-d42-3bhl.html
+      - name: Build generated comparison page
+        run: python tools/lab.py compare /tmp/sirius-d42-compare.html
+      - name: Verify generated comparison page
+        run: test -s /tmp/sirius-d42-compare.html && ! grep -q '__DATA__' /tmp/sirius-d42-compare.html
       - name: Check dashboard JavaScript syntax
         run: |
           python - <<'PY'
           import re
           from pathlib import Path
-          for name in ("index", "3bhl"):
+          for name in ("index", "compare", "3bhl"):
               html = Path(f"site/{name}.html").read_text(encoding="utf-8")
               match = re.search(r"<script>(.*?)</script>", html, re.S)
               assert match, name
               Path(f"/tmp/{name}.js").write_text(match.group(1), encoding="utf-8")
           PY
           node --check /tmp/index.js
+          node --check /tmp/compare.js
           node --check /tmp/3bhl.js
       - name: Validate README SVG preview
         run: python -c 'import xml.etree.ElementTree as ET; ET.parse("assets/edda-preview.svg")'
