@@ -61,6 +61,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px soli
 "use strict";
 const D=__DATA__,$=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q));
 const ign=['0xADA0','0xAE90','0xAF80','0xB070'];
+const AXIS_HINTS={'0X9536':' · квантование оборотов (CTPro)','0X96E0':' · квантование нагрузки? (CTPro)'};
+const axisLabel=a=>a+(AXIS_HINTS[a.toUpperCase()]||'');
 const ALL_KEYS=Object.keys(D.catalog).sort((a,b)=>parseInt(a,16)-parseInt(b,16));
 const ALL_VARIANTS=[],BY_GID={};
 for(const [fid,f] of Object.entries(D.families))f.variants.forEach((v,index)=>{const item={...v,fid,localId:v.id,localIndex:index,gid:fid+':'+v.id,familyShort:f.short};ALL_VARIANTS.push(item);BY_GID[item.gid]=item;});
@@ -87,7 +89,7 @@ function byteDistance(a,b){
 }
 function tile(t,v,sub,c=''){return `<div class="tile"><small>${t}</small><strong class="${c}">${v}</strong><small>${sub}</small></div>`;}
 function mapLabel(k){
-  const m=mapInfo(k),label=k==='0xEDDA'?' · EDDA':ign.includes(k)?' · УОЗ?':k==='0xF612'?' · F612':'';
+  const m=mapInfo(k),label=k==='0xEDDA'?' · EDDA':ign.includes(k)?' · УОЗ mode? (CTPro)':k==='0xF612'?' · F612':'';
   return k+label+' · '+m.nx+'×'+m.ny;
 }
 function fillVariants(sel,selected){
@@ -199,10 +201,10 @@ function draw(reset=false){
   $('flag').textContent=diff&&diff.data_changed?`Δ ${diff.changed} ячеек · макс |Δ| ${num(diff.maxabs,diff.maxabs<10?2:0)}`:(diff&&(diff.axchg||diff.aychg)?'Только оси':'Без отличий в паре');
   $('legend').innerHTML=rawMode?`<span class="gradient raw"></span> Светлее — меньше, темнее — больше RAW · ${rawLabel}`:`<span>−${num(lim,1)}${unit}</span><span class="gradient"></span><span>+${num(lim,1)}${unit} · синий ниже A, оранжевый выше A</span>`;
   $('heat').innerHTML='<thead><tr><th>Y / X</th>'+X.map(v=>`<th>${v}</th>`).join('')+'</tr></thead><tbody>'+data.map((row,i)=>`<tr><th>${info.ay?Y[i]:'—'}</th>`+row.map((v,j)=>{const style=rawMode?tintRaw(v,lo,hi):tintDelta(v,lim);const tt=`A (${vName(va)}): ${num(ma[i][j],2)} · B (${vName(vb)}): ${num(mb[i][j],2)}`;return `<td tabindex="0" data-i="${i}" data-j="${j}" style="${style}" title="${esc(tt)}">${rawMode?num(v,0):cellDeltaText(v)}</td>`}).join('')+'</tr>').join('')+'</tbody>';
-  $('axes').innerHTML=`X ${info.ax}${info.ay?' · Y '+info.ay:''} · BIN ${k} / блок 32 КиБ ${hex(+k-32768)} · U${info.bits}. <span class="${same?'':'warn'}">${same?'Оси A и B совпадают.':rawMode?'Оси A и B различаются; показана исходная сетка '+(mode===3?'B':'A')+'.':'Оси A и B различаются; B пересчитана на сетку A линейной интерполяцией без экстраполяции.'}</span> ${mode===1?'При нуле в базе процент не определён.':''}`;
-  $('about').textContent=k==='0xEDDA'?'Коэффициент EDDA':ign.includes(k)?'Кандидат на карту УОЗ':k==='0xF612'?'Целевое значение':'Карта '+k;
-  $('desc').textContent=k==='0xEDDA'?'По разметке проекта EDDA используется как RAW / 32 768; физический смысл результата не установлен. Разница коэффициента не равна приросту мощности или топлива.':ign.includes(k)?'Одна из четырёх карт, связанных с октановым вариантом. Перевод RAW в градусы не подтверждён.':k==='0xF612'?'Код допускает прямую запись или постепенное изменение E658; физические единицы не установлены.':'Назначение и физические единицы этой таблицы в проекте не подтверждены; показаны RAW-значения.';
-  $('axisdetail').innerHTML='<details><summary>Оси A и B</summary>'+[0,1].filter(i=>i===0||info.ay).map(i=>`<p class="small">${i?'Y':'X'} · ${esc(i?info.ay:info.ax)}</p><div class="small">A: ${(i?A.y:A.x).join(', ')}</div><div class="small">B: ${(i?B.y:B.x).join(', ')}</div>`).join('')+'</details>';
+  $('axes').innerHTML=`X ${axisLabel(info.ax)}${info.ay?' · Y '+axisLabel(info.ay):''} · BIN ${k} / блок 32 КиБ ${hex(+k-32768)} · U${info.bits}. <span class="${same?'':'warn'}">${same?'Оси A и B совпадают.':rawMode?'Оси A и B различаются; показана исходная сетка '+(mode===3?'B':'A')+'.':'Оси A и B различаются; B пересчитана на сетку A линейной интерполяцией без экстраполяции.'}</span> ${mode===1?'При нуле в базе процент не определён.':''}`;
+  $('about').textContent=k==='0xEDDA'?'Коэффициент EDDA':ign.includes(k)?'Кандидат на УОЗ mode 1–4':k==='0xF612'?'Целевое значение':'Карта '+k;
+  $('desc').textContent=k==='0xEDDA'?'По разметке проекта EDDA используется как RAW / 32 768; физический смысл результата не установлен. Разница коэффициента не равна приросту мощности или топлива. В CTPro есть «Коэффициент чувствительности RCO» со значениями около 0,8–1,2, но его сетка и адрес не сопоставлены с EDDA.':ign.includes(k)?'По CTPro у рабочих режимов есть четыре карты «УОЗ mode 1–4» на осях обороты × нагрузка; эти четыре U8-карты — кандидаты на них. Соответствие адрес ↔ номер mode и перевод RAW в градусы не подтверждены.':k==='0xF612'?'Код допускает прямую запись или постепенное изменение E658; физические единицы не установлены.':'Назначение и физические единицы этой таблицы в проекте не подтверждены; показаны RAW-значения.';
+  $('axisdetail').innerHTML='<details><summary>Оси A и B</summary>'+[0,1].filter(i=>i===0||info.ay).map(i=>`<p class="small">${i?'Y':'X'} · ${esc(axisLabel(i?info.ay:info.ax))}</p><div class="small">A: ${(i?A.y:A.x).join(', ')}</div><div class="small">B: ${(i?B.y:B.x).join(', ')}</div>`).join('')+'</details>';
   selectCell();drawMapList();syncPresets(k,mode);
 }
 function selectCell(){
